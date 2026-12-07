@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git 版本控制與 CI/CD 自動化部署</title>
+<meta name="description" content="學員講義：從第一次 commit 到自動部署">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("git-handout:theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#content">跳到內容</a>
+<div class="layout">
+<aside class="sidebar">
+  <button class="theme" type="button" aria-label="切換深色／淺色模式"></button>
+  <details class="toc">
+    <summary>目錄</summary>
+    <ol><li><a href="#_1">如何使用本講義</a><ol><li><a href="#_2">課程地圖</a></li><li><a href="#_3">本講義的符號</a></li><li><a href="#_4">指令的寫法</a></li><li><a href="#_5">畫面截圖</a></li></ol></li><li><a href="#1-git">第 1 章 終端機與 Git 環境</a><ol><li><a href="#1">1. 為什麼需要版本控制</a></li><li><a href="#2">2. 課前準備</a></li><li><a href="#3-4">3. 終端機的 4 個基本指令</a></li><li><a href="#4-git">4. 設定 Git 身分</a></li><li><a href="#5">5. 練習</a></li></ol></li><li><a href="#2-git-commit">第 2 章 Git 三區與第一次 commit</a><ol><li><a href="#1_1">1. 三個區域</a></li><li><a href="#2-5">2. 最常用的 5 個指令</a></li><li><a href="#3">3. 實作：建立作品集專案</a></li><li><a href="#4-commit_1">4. 寫好 commit 訊息</a></li><li><a href="#5-vs-code">5. 用 VS Code 按鈕做同樣的事</a></li><li><a href="#6">6. 練習</a></li></ol></li><li><a href="#3-github">第 3 章 推上 GitHub</a><ol><li><a href="#1_3">1. 本機倉庫與遠端倉庫</a></li><li><a href="#2-github">2. 在 GitHub 建立倉庫</a></li><li><a href="#3_1">3. 連結並推送</a></li><li><a href="#4">4. 日常循環</a></li><li><a href="#5-ai-claude-code-commit">5. AI 輔助（選修）：用 Claude Code 寫 commit</a></li><li><a href="#6_1">6. 練習</a></li></ol></li><li><a href="#4-github-pages">第 4 章 GitHub Pages 上線</a><ol><li><a href="#1-github-pages">1. GitHub Pages 是什麼</a></li><li><a href="#2-github-pages">2. 開啟 GitHub Pages</a></li><li><a href="#3_2">3. 之後怎麼更新網站</a></li><li><a href="#4_1">4. 作業一：我的個人數位名片</a></li></ol></li><li><a href="#5_2">第 5 章 分支與後悔藥</a><ol><li><a href="#1_4">1. 分支是什麼</a></li><li><a href="#2_1">2. 分支指令</a></li><li><a href="#3_3">3. 實作：新增「關於我」區塊</a></li><li><a href="#4_3">4. 後悔藥</a></li><li><a href="#5_3">5. 練習</a></li></ol></li><li><a href="#6-github-flow">第 6 章 GitHub Flow 團隊協作</a><ol><li><a href="#1_6">1. 團隊的鐵律</a></li><li><a href="#2_3">2. 準備：邀請組員、下載倉庫</a></li><li><a href="#3-github-flow">3. GitHub Flow 六步驟</a></li><li><a href="#4_4">4. 練習</a></li></ol></li><li><a href="#7">第 7 章 解決合併衝突</a><ol><li><a href="#1_7">1. 衝突怎麼發生</a></li><li><a href="#2_4">2. 解決步驟（以小華為例）</a></li><li><a href="#3-ai">3. AI 輔助（選修）</a></li><li><a href="#4_5">4. 作業二：三人活動網頁協作</a></li></ol></li><li><a href="#8-cicd-yaml">第 8 章 CI/CD 與 YAML</a><ol><li><a href="#1-ci-cd">1. CI 和 CD</a></li><li><a href="#2-github-actions">2. GitHub Actions</a></li><li><a href="#3_5">3. 設定檔的四個積木</a></li><li><a href="#4-yaml">4. YAML 的三條規則</a></li><li><a href="#5_4">5. 在哪裡看執行結果</a></li><li><a href="#6_3">6. 練習</a></li></ol></li><li><a href="#9-ci">第 9 章 實作 CI：自動檢查程式碼</a><ol><li><a href="#1-ciyml">1. 建立 ci.yml</a></li><li><a href="#2_6">2. 故意失敗一次</a></li><li><a href="#3_7">3. 練習</a></li></ol></li><li><a href="#10-cd">第 10 章 實作 CD：合併後自動部署</a><ol><li><a href="#1_9">1. 切換部署來源</a></li><li><a href="#2-deployyml">2. 建立 deploy.yml</a></li><li><a href="#3_8">3. 從頭到尾驗收</a></li><li><a href="#4-cicd">4. 作業三：自動化 CI/CD 流水線</a></li></ol></li><li><a href="#a-git">附錄 A Git 指令速查表</a><ol><li><a href="#_8">終端機</a></li><li><a href="#_9">第一次設定（每台電腦一次）</a></li><li><a href="#_10">建立倉庫</a></li><li><a href="#_11">日常操作</a></li><li><a href="#_12">分支</a></li><li><a href="#github_1">遠端（GitHub）</a></li><li><a href="#vs-code_2">VS Code 原始檔控制面板</a></li><li><a href="#_13">復原</a></li></ol></li><li><a href="#b">附錄 B 常見錯誤排除</a><ol><li><a href="#fatal-not-a-git-repository">fatal: not a git repository</a></li><li><a href="#author-identity-unknown">Author identity unknown</a></li><li><a href="#push-rejected">push 被拒絕（rejected）</a></li><li><a href="#merge-conflict">合併衝突（Merge conflict）</a></li><li><a href="#vim">跳進 Vim 出不來</a></li><li><a href="#push-github">push 時要求輸入密碼，輸入 GitHub 密碼卻失敗</a></li><li><a href="#permission-denied">Permission denied（沒有權限）</a></li><li><a href="#actions-exit-code-1">Actions 出現 exit code 1</a></li><li><a href="#actions-account-is-locked-due-to-a-billing-issue">Actions 沒有執行：account is locked due to a billing issue</a></li><li><a href="#deployyml-not-found">deploy.yml 部署失敗（Not Found）</a></li></ol></li><li><a href="#c">附錄 C 作業自我檢查表</a></li></ol>
+  </details>
+</aside>
+<div class="page">
+<header class="cover">
+  <p class="series"></p>
+  <h1 class="cover-title">Git 版本控制與 CI/CD 自動化部署</h1>
+  <p class="subtitle">學員講義：從第一次 commit 到自動部署</p>
+  <p class="byline">布萊恩老師　｜　版本 0.1　｜　2026-12-08</p>
+</header>
+<nav class="toc-print" aria-hidden="true"><h2>目錄</h2><ol><li><a href="#_1">如何使用本講義</a><ol><li><a href="#_2">課程地圖</a></li><li><a href="#_3">本講義的符號</a></li><li><a href="#_4">指令的寫法</a></li><li><a href="#_5">畫面截圖</a></li></ol></li><li><a href="#1-git">第 1 章 終端機與 Git 環境</a><ol><li><a href="#1">1. 為什麼需要版本控制</a></li><li><a href="#2">2. 課前準備</a></li><li><a href="#3-4">3. 終端機的 4 個基本指令</a></li><li><a href="#4-git">4. 設定 Git 身分</a></li><li><a href="#5">5. 練習</a></li></ol></li><li><a href="#2-git-commit">第 2 章 Git 三區與第一次 commit</a><ol><li><a href="#1_1">1. 三個區域</a></li><li><a href="#2-5">2. 最常用的 5 個指令</a></li><li><a href="#3">3. 實作：建立作品集專案</a></li><li><a href="#4-commit_1">4. 寫好 commit 訊息</a></li><li><a href="#5-vs-code">5. 用 VS Code 按鈕做同樣的事</a></li><li><a href="#6">6. 練習</a></li></ol></li><li><a href="#3-github">第 3 章 推上 GitHub</a><ol><li><a href="#1_3">1. 本機倉庫與遠端倉庫</a></li><li><a href="#2-github">2. 在 GitHub 建立倉庫</a></li><li><a href="#3_1">3. 連結並推送</a></li><li><a href="#4">4. 日常循環</a></li><li><a href="#5-ai-claude-code-commit">5. AI 輔助（選修）：用 Claude Code 寫 commit</a></li><li><a href="#6_1">6. 練習</a></li></ol></li><li><a href="#4-github-pages">第 4 章 GitHub Pages 上線</a><ol><li><a href="#1-github-pages">1. GitHub Pages 是什麼</a></li><li><a href="#2-github-pages">2. 開啟 GitHub Pages</a></li><li><a href="#3_2">3. 之後怎麼更新網站</a></li><li><a href="#4_1">4. 作業一：我的個人數位名片</a></li></ol></li><li><a href="#5_2">第 5 章 分支與後悔藥</a><ol><li><a href="#1_4">1. 分支是什麼</a></li><li><a href="#2_1">2. 分支指令</a></li><li><a href="#3_3">3. 實作：新增「關於我」區塊</a></li><li><a href="#4_3">4. 後悔藥</a></li><li><a href="#5_3">5. 練習</a></li></ol></li><li><a href="#6-github-flow">第 6 章 GitHub Flow 團隊協作</a><ol><li><a href="#1_6">1. 團隊的鐵律</a></li><li><a href="#2_3">2. 準備：邀請組員、下載倉庫</a></li><li><a href="#3-github-flow">3. GitHub Flow 六步驟</a></li><li><a href="#4_4">4. 練習</a></li></ol></li><li><a href="#7">第 7 章 解決合併衝突</a><ol><li><a href="#1_7">1. 衝突怎麼發生</a></li><li><a href="#2_4">2. 解決步驟（以小華為例）</a></li><li><a href="#3-ai">3. AI 輔助（選修）</a></li><li><a href="#4_5">4. 作業二：三人活動網頁協作</a></li></ol></li><li><a href="#8-cicd-yaml">第 8 章 CI/CD 與 YAML</a><ol><li><a href="#1-ci-cd">1. CI 和 CD</a></li><li><a href="#2-github-actions">2. GitHub Actions</a></li><li><a href="#3_5">3. 設定檔的四個積木</a></li><li><a href="#4-yaml">4. YAML 的三條規則</a></li><li><a href="#5_4">5. 在哪裡看執行結果</a></li><li><a href="#6_3">6. 練習</a></li></ol></li><li><a href="#9-ci">第 9 章 實作 CI：自動檢查程式碼</a><ol><li><a href="#1-ciyml">1. 建立 ci.yml</a></li><li><a href="#2_6">2. 故意失敗一次</a></li><li><a href="#3_7">3. 練習</a></li></ol></li><li><a href="#10-cd">第 10 章 實作 CD：合併後自動部署</a><ol><li><a href="#1_9">1. 切換部署來源</a></li><li><a href="#2-deployyml">2. 建立 deploy.yml</a></li><li><a href="#3_8">3. 從頭到尾驗收</a></li><li><a href="#4-cicd">4. 作業三：自動化 CI/CD 流水線</a></li></ol></li><li><a href="#a-git">附錄 A Git 指令速查表</a><ol><li><a href="#_8">終端機</a></li><li><a href="#_9">第一次設定（每台電腦一次）</a></li><li><a href="#_10">建立倉庫</a></li><li><a href="#_11">日常操作</a></li><li><a href="#_12">分支</a></li><li><a href="#github_1">遠端（GitHub）</a></li><li><a href="#vs-code_2">VS Code 原始檔控制面板</a></li><li><a href="#_13">復原</a></li></ol></li><li><a href="#b">附錄 B 常見錯誤排除</a><ol><li><a href="#fatal-not-a-git-repository">fatal: not a git repository</a></li><li><a href="#author-identity-unknown">Author identity unknown</a></li><li><a href="#push-rejected">push 被拒絕（rejected）</a></li><li><a href="#merge-conflict">合併衝突（Merge conflict）</a></li><li><a href="#vim">跳進 Vim 出不來</a></li><li><a href="#push-github">push 時要求輸入密碼，輸入 GitHub 密碼卻失敗</a></li><li><a href="#permission-denied">Permission denied（沒有權限）</a></li><li><a href="#actions-exit-code-1">Actions 出現 exit code 1</a></li><li><a href="#actions-account-is-locked-due-to-a-billing-issue">Actions 沒有執行：account is locked due to a billing issue</a></li><li><a href="#deployyml-not-found">deploy.yml 部署失敗（Not Found）</a></li></ol></li><li><a href="#c">附錄 C 作業自我檢查表</a></li></ol></nav>
+<main id="content">
+<section class="chapter">
+<h1 id="_1">如何使用本講義</h1>
+<p>這份講義帶你從沒碰過終端機開始，最後做出一個「改好程式、發 PR、合併之後網站自動更新」的個人作品集網站。全程只用一個專案，每一章都在前一章的成果上往前走。</p>
+<h2 id="_2">課程地圖</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>階段</th>
+<th>章節</th>
+<th>你會做到</th>
+<th>作業</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一階段：自己用 Git</td>
+<td>第 1–4 章</td>
+<td>在自己電腦存版本，推上 GitHub，網站上線</td>
+<td>作業一：個人數位名片</td>
+</tr>
+<tr>
+<td>第二階段 A：跟別人合作</td>
+<td>第 5–7 章</td>
+<td>開分支、發 PR、解決衝突</td>
+<td>作業二：三人活動網頁</td>
+</tr>
+<tr>
+<td>第二階段 B：自動化</td>
+<td>第 8–10 章</td>
+<td>發 PR 自動檢查，合併後自動部署</td>
+<td>作業三：CI/CD 流水線</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_3">本講義的符號</h2>
+<div class="callout note">
+<p class="callout-title">說明</p>
+<p>補充說明與名詞解釋。</p>
+</div>
+<div class="callout tip">
+<p class="callout-title">提示</p>
+<p>實用小技巧，可以讓操作更順手。</p>
+</div>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p>容易出錯或可能遺失資料的地方，請先讀完再操作。</p>
+</div>
+<div class="callout practice">
+<p class="callout-title">練習</p>
+<p>練習題或作業，請實際動手做一次。</p>
+</div>
+<div class="callout check">
+<p class="callout-title">自我檢核</p>
+<ul>
+<li><input type="checkbox" class="cb"> 自我檢核清單。網頁版可以直接打勾，勾選狀態會記在這台電腦的瀏覽器裡。</li>
+</ul>
+</div>
+<h2 id="_4">指令的寫法</h2>
+<p>灰底區塊是要在終端機輸入的指令，右上角有「複製」按鈕。<code>&lt;尖括號&gt;</code> 表示要換成你自己的內容，輸入時不要打尖括號。</p>
+<pre class="highlight"><code class="language-bash">git clone &lt;倉庫網址&gt;</code></pre>
+<p><code>#</code> 後面的文字是說明，不用輸入：</p>
+<pre class="highlight"><code class="language-bash">git status   # 看目前狀態</code></pre>
+<h2 id="_5">畫面截圖</h2>
+<p>第 1–7 章的截圖取自課程影片，帳號 <code>amy-wang</code> 等都是示範用的虛構帳號。GitHub、VS Code 改版後，按鈕位置或文字可能略有不同，以你畫面上的為準。網頁版<strong>點圖可以放大</strong>。</p>
+<p>卡住的時候，先翻<strong>附錄 B 常見錯誤排除</strong>，大部分狀況都在裡面。</p>
+</section>
+<section class="chapter">
+<h1 id="1-git">第 1 章　終端機與 Git 環境</h1>
+<p>本章目標：打開 VS Code 的終端機、在資料夾之間移動，並完成 Git 的身分設定。</p>
+<h2 id="1">1. 為什麼需要版本控制</h2>
+<pre class="highlight"><code class="language-text">報告_final.docx
+報告_final_v2.docx
+報告_final_v2_真的最後版.docx</code></pre>
+<p>檔名越改越長，還是說不清哪一版才是對的。</p>
+<ul>
+<li><strong>Git</strong>：裝在你電腦上的軟體，把每次修改存成一個「版本」，隨時能回去。</li>
+<li><strong>GitHub</strong>：放 Git 專案的雲端網站，還能和別人一起改。</li>
+</ul>
+<h2 id="2">2. 課前準備</h2>
+<h3 id="github">註冊 GitHub 帳號</h3>
+<p>到 github.com 註冊。記住註冊用的 <strong>email</strong>，設定 Git 時要用同一個。</p>
+<h3 id="gitmac">安裝 Git：Mac</h3>
+<ol>
+<li>按 <kbd>Command</kbd> + <kbd>空白鍵</kbd>，搜尋「終端機」並打開。</li>
+<li>輸入 <code>xcode-select --install</code>，按 Enter，跳出視窗後按「安裝」。已經裝過就跳下一步。</li>
+<li>輸入 <code>git --version</code>，看到版本號就成功。</li>
+</ol>
+<figure class="shot"><img src="assets/shots/01_mac_git_version.webp" alt="Mac：看到 git version 加版本號就成功（數字可能不同）" loading="lazy" decoding="async"><figcaption>Mac：看到 git version 加版本號就成功（數字可能不同）</figcaption></figure>
+<p>其他安裝方式：<a href="https://git-scm.com/download/mac">git-scm.com/download/mac</a></p>
+<h3 id="gitwindows">安裝 Git：Windows</h3>
+<ol>
+<li>到 <a href="https://git-scm.com/download/win">git-scm.com/download/win</a>（會自動轉到 install/windows），點 <strong>Click here to download</strong>。</li>
+<li>
+<p>一路按 Next 用預設選項。元件頁的 <strong>Open Git Bash here</strong> 預設有勾，保留。</p>
+<figure class="shot"><img src="assets/shots/01_win_components.webp" alt="Windows 安裝程式的元件頁：Open Git Bash here 保持勾選" loading="lazy" decoding="async"><figcaption>Windows 安裝程式的元件頁：Open Git Bash here 保持勾選</figcaption></figure>
+</li>
+<li>
+<p>最後一頁的 <strong>Launch Git Bash</strong> 預設沒勾，可以勾起來再按 Finish，或之後從開始選單打開。輸入 <code>git --version</code>。</p>
+<figure class="shot"><img src="assets/shots/01_win_git_version.webp" alt="Git Bash：看到版本號就成功" loading="lazy" decoding="async"><figcaption>Git Bash：看到版本號就成功</figcaption></figure>
+</li>
+</ol>
+<h3 id="vs-code">安裝 VS Code 與擴充套件</h3>
+<p>到 code.visualstudio.com 下載安裝。點左側「擴充功能」圖示，搜尋並安裝：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>擴充套件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Git Graph</strong></td>
+<td>把 commit 歷史和分支畫成圖</td>
+</tr>
+<tr>
+<td><strong>YAML</strong>（Red Hat 出品）</td>
+<td>第 8 章寫設定檔時，縮排錯會標紅線</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="shot"><img src="assets/shots/01_vscode_gitgraph.webp" alt="在擴充功能搜尋 Git Graph，按 Install" loading="lazy" decoding="async"><figcaption>在擴充功能搜尋 Git Graph，按 Install</figcaption></figure>
+<h3 id="windows-git-bash">Windows：把終端機換成 Git Bash</h3>
+<ol>
+<li>按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>，輸入 <code>Terminal: Select Default Profile</code>。</li>
+<li>選 <strong>Git Bash</strong>。改完要開新的終端機才會生效。</li>
+</ol>
+<figure class="shot"><img src="assets/shots/01_default_profile.webp" alt="選 Git Bash 當預設終端機" loading="lazy" decoding="async"><figcaption>選 Git Bash 當預設終端機</figcaption></figure>
+<p>這樣本講義的指令在 Windows 和 Mac 大多可以共用（檔案路徑寫法不同）。</p>
+<h2 id="3-4">3. 終端機的 4 個基本指令</h2>
+<p>從上方選單 <strong>Terminal → New Terminal</strong> 打開終端機。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>我在哪</td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>這裡有什麼</td>
+</tr>
+<tr>
+<td><code>cd &lt;資料夾&gt;</code></td>
+<td>走過去；<code>cd ..</code> 回上一層；<code>cd ~</code> 回家目錄</td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>清空畫面</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="shot"><img src="assets/shots/01_terminal_basics.webp" alt="VS Code 下方的終端機：cd ~、pwd、ls" loading="lazy" decoding="async"><figcaption>VS Code 下方的終端機：cd ~、pwd、ls</figcaption></figure>
+<div class="callout tip">
+<p class="callout-title">提示</p>
+<p>打資料夾名稱的前幾個字再按 <kbd>Tab</kbd>，會自動補完。</p>
+</div>
+<h2 id="4-git">4. 設定 Git 身分</h2>
+<p>每台電腦設定一次。引號要留著，把引號裡換成你的資料：</p>
+<pre class="highlight"><code class="language-bash">git config --global user.name "&lt;你的名字&gt;"
+git config --global user.email "&lt;GitHub 註冊用的 email&gt;"
+git config --global init.defaultBranch main
+git config --global pull.rebase false
+git config --list</code></pre>
+<ul>
+<li>第 3 行：新專案的主分支叫 <code>main</code>，和 GitHub 一致。</li>
+<li>第 4 行：<code>git pull</code> 用「合併」方式，第 7 章會用到。</li>
+</ul>
+<figure class="shot"><img src="assets/shots/01_git_config.webp" alt="git config --list 看到自己的名字和 email 就對了" loading="lazy" decoding="async"><figcaption>git config --list 看到自己的名字和 email 就對了</figcaption></figure>
+<div class="callout tip">
+<p class="callout-title">提示</p>
+<p>畫面停住、最下面出現 <code>:</code> 或 <code>(END)</code>，按 <kbd>q</kbd> 離開。</p>
+</div>
+<h2 id="5">5. 練習</h2>
+<div class="callout practice">
+<p class="callout-title">練習 1-1</p>
+<ol>
+<li>用 <code>pwd</code>、<code>ls</code>、<code>cd</code> 移動到桌面，再回到原本的位置。</li>
+<li>完成 Git 身分設定。</li>
+</ol>
+</div>
+<div class="callout check">
+<p class="callout-title">自我檢核</p>
+<ul>
+<li><input type="checkbox" class="cb"> 我能說出 Git 和 GitHub 的差別</li>
+<li><input type="checkbox" class="cb"> 我會用 <code>pwd</code>、<code>ls</code>、<code>cd</code>、<code>clear</code></li>
+<li><input type="checkbox" class="cb"> 執行 <code>git config --list</code> 能看到自己的名字和 email</li>
+</ul>
+</div>
+</section>
+<section class="chapter">
+<h1 id="2-git-commit">第 2 章　Git 三區與第一次 commit</h1>
+<p>本章目標：用 5 個指令，把修改存成一個版本。</p>
+<h2 id="1_1">1. 三個區域</h2>
+<figure class="diagram" role="img" aria-label="修改要經過 git add、git commit 兩步才會變成版本"><svg viewBox="0 0 720 180" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect class="d-box" x="20" y="40" width="160" height="110" rx="10"/>
+  <text class="d-t" x="100" y="80" text-anchor="middle">工作區</text>
+  <text class="d-s" x="100" y="104" text-anchor="middle">草稿紙</text>
+  <text class="d-s" x="100" y="128" text-anchor="middle">正在編輯的檔案</text>
+  <rect class="d-box" x="280" y="40" width="160" height="110" rx="10"/>
+  <text class="d-t" x="360" y="80" text-anchor="middle">暫存區</text>
+  <text class="d-s" x="360" y="104" text-anchor="middle">信封</text>
+  <text class="d-s" x="360" y="128" text-anchor="middle">準備存檔的修改</text>
+  <rect class="d-box accent" x="540" y="40" width="160" height="110" rx="10"/>
+  <text class="d-t" x="620" y="80" text-anchor="middle">版本庫</text>
+  <text class="d-s" x="620" y="104" text-anchor="middle">保險箱</text>
+  <text class="d-s" x="620" y="128" text-anchor="middle">存好的版本</text>
+  <line class="d-line" x1="184" y1="95" x2="274" y2="95" marker-end="url(#a2)"/>
+  <text class="d-code" x="229" y="84" text-anchor="middle">git add</text>
+  <line class="d-line" x1="444" y1="95" x2="534" y2="95" marker-end="url(#a2)"/>
+  <text class="d-code" x="489" y="84" text-anchor="middle">git commit</text>
+  <text class="d-s" x="360" y="24" text-anchor="middle">一個檔案的修改，要經過兩步才會變成一個版本</text>
+</svg>
+<figcaption>修改要經過 git add、git commit 兩步才會變成版本</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>區域</th>
+<th>比喻</th>
+<th>怎麼進去</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工作區</td>
+<td>草稿紙</td>
+<td>你正在編輯的檔案</td>
+</tr>
+<tr>
+<td>暫存區</td>
+<td>信封</td>
+<td><code>git add</code> 挑出要存的修改</td>
+</tr>
+<tr>
+<td>版本庫</td>
+<td>保險箱</td>
+<td><code>git commit</code> 封好存進去，變成一個版本</td>
+</tr>
+</tbody>
+</table></div>
+<p>一個版本就叫做一個 <strong>commit</strong>。暫存區讓你從改過的檔案裡挑出這次要存的。</p>
+<h2 id="2-5">2. 最常用的 5 個指令</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git init</code></td>
+<td>把資料夾變成 Git 倉庫（每個專案一次）</td>
+</tr>
+<tr>
+<td><code>git status</code></td>
+<td>看目前狀態，不知道下一步就先打它</td>
+</tr>
+<tr>
+<td><code>git add .</code></td>
+<td>把所有修改放進暫存區</td>
+</tr>
+<tr>
+<td><code>git commit -m "&lt;訊息&gt;"</code></td>
+<td>存成一個版本</td>
+</tr>
+<tr>
+<td><code>git log --oneline</code></td>
+<td>看版本紀錄</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3">3. 實作：建立作品集專案</h2>
+<h3 id="1_2">步驟 1：打開專案</h3>
+<p>解壓縮 <code>starter-portfolio.zip</code>，在 VS Code 選 <strong>File → Open Folder</strong>，打開看得到 <code>index.html</code> 的那一層。</p>
+<figure class="shot"><img src="assets/shots/02_open_folder.webp" alt="Open Folder 選 starter-portfolio 資料夾" loading="lazy" decoding="async"><figcaption>Open Folder 選 starter-portfolio 資料夾</figcaption></figure>
+<p>打開終端機輸入 <code>pwd</code>，最後一段是 <code>starter-portfolio</code> 就對了。</p>
+<h3 id="2git-initgit-status">步驟 2：git init、git status</h3>
+<pre class="highlight"><code class="language-bash">git init
+git status</code></pre>
+<figure class="shot"><img src="assets/shots/02_status_untracked.webp" alt="紅色檔案 = Git 還沒開始追蹤（Untracked）" loading="lazy" decoding="async"><figcaption>紅色檔案 = Git 還沒開始追蹤（Untracked）</figcaption></figure>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p><code>git init</code> 會建立隱藏的 <code>.git</code> 資料夾，所有版本都存在裡面。不要手動刪改它。</p>
+</div>
+<h3 id="3-commit">步驟 3：第一次 commit</h3>
+<pre class="highlight"><code class="language-bash">git add .
+git commit -m "建立作品集初始檔案"
+git status</code></pre>
+<figure class="shot"><img src="assets/shots/02_first_commit.webp" alt="看到 working tree clean，第一個版本就存好了" loading="lazy" decoding="async"><figcaption>看到 working tree clean，第一個版本就存好了</figcaption></figure>
+<h3 id="4-commit">步驟 4：改內容，再 commit 一次</h3>
+<ol>
+<li>在 <code>index.html</code> 把姓名改成你的，<strong>存檔</strong>（<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>S</kbd>）。沒存檔 Git 看不到修改。</li>
+<li>
+<p><code>git status</code> 會出現 <code>modified: index.html</code>。</p>
+<figure class="shot"><img src="assets/shots/02_status_modified.webp" alt="改過但還沒 add 的檔案顯示 modified" loading="lazy" decoding="async"><figcaption>改過但還沒 add 的檔案顯示 modified</figcaption></figure>
+</li>
+<li>
+<p><code>git add .</code>，再 <code>git commit -m "修改姓名"</code>。</p>
+</li>
+</ol>
+<p>第三個版本改用 VS Code 的按鈕完成，見第 5 節。</p>
+<h3 id="5_1">步驟 5：看版本紀錄</h3>
+<pre class="highlight"><code class="language-bash">git log --oneline</code></pre>
+<figure class="shot"><img src="assets/shots/02_git_log.webp" alt="三個版本都在；最前面的英數字是版本編號（commit hash）" loading="lazy" decoding="async"><figcaption>三個版本都在；最前面的英數字是版本編號（commit hash）</figcaption></figure>
+<p>左下角狀態列點 <strong>Git Graph</strong>，可以用圖形看同樣的紀錄。</p>
+<h2 id="4-commit_1">4. 寫好 commit 訊息</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>不好</th>
+<th>好</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>update</code></td>
+<td><code>修改首頁標題文字</code></td>
+</tr>
+<tr>
+<td><code>改了很多</code></td>
+<td>拆成好幾個 commit，各自說清楚</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout warn">
+<p class="callout-title">跳進 Vim 怎麼辦</p>
+<p>忘了加 <code>-m</code> 可能會跳進 Vim 編輯器，看起來像當機。按 <kbd>Esc</kbd>，輸入 <code>:q!</code> 按 <kbd>Enter</kbd> 放棄，再加上 <code>-m "訊息"</code> 重來。</p>
+</div>
+<figure class="shot"><img src="assets/shots/02_vim.webp" alt="沒加 -m 時跳出的 Vim 畫面，不是當機" loading="lazy" decoding="async"><figcaption>沒加 -m 時跳出的 Vim 畫面，不是當機</figcaption></figure>
+<h2 id="5-vs-code">5. 用 VS Code 按鈕做同樣的事</h2>
+<p>VS Code 內建 Git。點左側分岔圖示 <strong>Source Control</strong>（<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>），圖示上的數字是改了幾個檔案。</p>
+<figure class="shot"><img src="assets/shots/02_scm_changes.webp" alt="Changes = 工作區；M 代表修改過" loading="lazy" decoding="async"><figcaption>Changes = 工作區；M 代表修改過</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>面板</th>
+<th>對應</th>
+<th>字母</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Changes</strong></td>
+<td>工作區（還沒 add）</td>
+<td><strong>U</strong> 新檔案、<strong>M</strong> 修改、<strong>D</strong> 刪除</td>
+</tr>
+<tr>
+<td><strong>Staged Changes</strong></td>
+<td>暫存區（已 add）</td>
+<td><strong>A</strong> 新加入</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>點檔名</strong>：左右對照，紅色刪掉、綠色新增。commit 前先看一次。</li>
+<li>檔名旁按 <strong>+</strong>：移到 Staged Changes，等於 <code>git add</code>。</li>
+<li>上方訊息欄<strong>先寫說明</strong>，再按 <strong>Commit</strong>，等於 <code>git commit -m</code>。</li>
+</ol>
+<figure class="shot"><img src="assets/shots/02_scm_staged.webp" alt="按 + 之後檔案移到 Staged Changes；右邊是修改前後對照" loading="lazy" decoding="async"><figcaption>按 + 之後檔案移到 Staged Changes；右邊是修改前後對照</figcaption></figure>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p>沒按 <strong>+</strong> 就按 Commit，VS Code 會問要不要全部一起 commit。不確定就按取消。</p>
+</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>想做的事</th>
+<th>終端機</th>
+<th>VS Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看哪些檔案改了</td>
+<td><code>git status</code></td>
+<td>Source Control 面板</td>
+</tr>
+<tr>
+<td>看改了哪幾行</td>
+<td><code>git diff</code></td>
+<td>點面板上的檔名</td>
+</tr>
+<tr>
+<td>加入暫存區</td>
+<td><code>git add &lt;檔案&gt;</code></td>
+<td>檔名旁的 <strong>+</strong></td>
+</tr>
+<tr>
+<td>存成版本</td>
+<td><code>git commit -m "&lt;訊息&gt;"</code></td>
+<td>寫訊息 → <strong>Commit</strong></td>
+</tr>
+<tr>
+<td>上傳／下載</td>
+<td><code>git push</code>／<code>git pull</code></td>
+<td><strong>Sync Changes</strong>（第 3 章）</td>
+</tr>
+<tr>
+<td>放棄還沒 add 的修改</td>
+<td><code>git restore &lt;檔案&gt;</code></td>
+<td>彎箭頭 <strong>Discard Changes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout note">
+<p class="callout-title">說明</p>
+<p>裝了中文語言套件的話，Source Control 會顯示為「原始檔控制」，位置和圖示一樣。</p>
+</div>
+<h2 id="6">6. 練習</h2>
+<div class="callout practice">
+<p class="callout-title">練習 2-1</p>
+<p>修改一個顏色或一段文字，完成 <code>git add</code>、<code>git commit</code>，再用 <code>git log --oneline</code> 確認多了一個版本。</p>
+</div>
+<div class="callout practice">
+<p class="callout-title">練習 2-2</p>
+<p>再改一段文字，這次只用 Source Control 面板：點檔名看修改、按 <strong>+</strong>、寫訊息、按 <strong>Commit</strong>。最後用 <code>git log --oneline</code> 確認。</p>
+</div>
+<div class="callout check">
+<p class="callout-title">自我檢核</p>
+<ul>
+<li><input type="checkbox" class="cb"> 我能說明工作區、暫存區、版本庫的差別</li>
+<li><input type="checkbox" class="cb"> <code>git log --oneline</code> 至少有 2 筆紀錄</li>
+<li><input type="checkbox" class="cb"> <code>git status</code> 顯示 <code>working tree clean</code></li>
+<li><input type="checkbox" class="cb"> 我能用 Source Control 面板完成一次 commit</li>
+</ul>
+</div>
+</section>
+<section class="chapter">
+<h1 id="3-github">第 3 章　推上 GitHub</h1>
+<p>本章目標：把本機倉庫上傳到 GitHub，養成「改、add、commit、push」的習慣。</p>
+<h2 id="1_3">1. 本機倉庫與遠端倉庫</h2>
+<figure class="diagram" role="img" aria-label="本機用 git push 上傳，用 git pull 下載"><svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect class="d-box" x="30" y="40" width="230" height="120" rx="10"/>
+  <text class="d-t" x="145" y="92" text-anchor="middle">本機倉庫</text>
+  <text class="d-s" x="145" y="118" text-anchor="middle">你的電腦（Local）</text>
+  <rect class="d-box accent" x="460" y="40" width="230" height="120" rx="10"/>
+  <text class="d-t" x="575" y="92" text-anchor="middle">GitHub 倉庫</text>
+  <text class="d-s" x="575" y="118" text-anchor="middle">雲端（Remote，名稱 origin）</text>
+  <line class="d-line" x1="266" y1="80" x2="452" y2="80" marker-end="url(#a3)"/>
+  <text class="d-code" x="360" y="68" text-anchor="middle">git push</text>
+  <text class="d-s" x="360" y="100" text-anchor="middle">上傳到雲端</text>
+  <line class="d-line" x1="454" y1="128" x2="268" y2="128" marker-end="url(#a3)"/>
+  <text class="d-code" x="360" y="150" text-anchor="middle">git pull</text>
+  <text class="d-s" x="360" y="172" text-anchor="middle">下載別人的新版本</text>
+</svg>
+<figcaption>本機用 git push 上傳，用 git pull 下載</figcaption></figure>
+<ul>
+<li><strong>遠端倉庫</strong>：GitHub 上的專案，習慣取名 <code>origin</code>。</li>
+<li><code>git push</code> 上傳新版本；<code>git pull</code> 把 GitHub 上的新版本拿回來。</li>
+</ul>
+<h2 id="2-github">2. 在 GitHub 建立倉庫</h2>
+<p>右上角 <strong>+</strong> → <strong>New repository</strong>：名稱填 <code>my-portfolio</code>、選 <strong>Public</strong>，README、.gitignore、license <strong>都不要加</strong>，按 <strong>Create repository</strong>。</p>
+<figure class="shot"><img src="assets/shots/03_new_repo.webp" alt="建立空倉庫：下面三個選項都保持不加" loading="lazy" decoding="async"><figcaption>建立空倉庫：下面三個選項都保持不加</figcaption></figure>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p>勾了 README，GitHub 會多一個你本機沒有的版本，第一次 push 會被拒絕。</p>
+</div>
+<h2 id="3_1">3. 連結並推送</h2>
+<p>確認上方選 <strong>HTTPS</strong>，複製 <strong>…or push an existing repository from the command line</strong> 這三行，貼到 VS Code 終端機：</p>
+<figure class="shot"><img src="assets/shots/03_quick_setup.webp" alt="複製黃框這三行" loading="lazy" decoding="async"><figcaption>複製黃框這三行</figcaption></figure>
+<pre class="highlight"><code class="language-bash">git remote add origin https://github.com/&lt;你的帳號&gt;/my-portfolio.git
+git branch -M main
+git push -u origin main</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git remote add origin &lt;網址&gt;</code></td>
+<td>遠端倉庫在這裡，叫 origin</td>
+</tr>
+<tr>
+<td><code>git branch -M main</code></td>
+<td>分支命名為 main</td>
+</tr>
+<tr>
+<td><code>git push -u origin main</code></td>
+<td>上傳；<code>-u</code> 讓之後只打 <code>git push</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="push">第一次 push 要登入</h3>
+<p>會跳出登入視窗（Mac 通常是 VS Code 的、Windows 通常是 Git Credential Manager 的），用瀏覽器登入並授權，帳號選剛才建倉庫的那個。</p>
+<figure class="shot"><img src="assets/shots/03_authorize.webp" alt="在瀏覽器授權 VS Code 存取 GitHub" loading="lazy" decoding="async"><figcaption>在瀏覽器授權 VS Code 存取 GitHub</figcaption></figure>
+<p>登入資訊會存在這台電腦，過期或被撤銷才要重新登入。</p>
+<div class="callout note">
+<p class="callout-title">說明</p>
+<p>終端機直接要你輸入密碼的話，<strong>不要</strong>打 GitHub 登入密碼，看附錄 B「push 時要求輸入密碼」。</p>
+</div>
+<h3 id="_6">確認成功</h3>
+<p>重新整理 GitHub，點 commits，紀錄和 <code>git log</code> 一樣。</p>
+<figure class="shot"><img src="assets/shots/03_commits.webp" alt="GitHub 上的 commits 和 git log 看到的一樣" loading="lazy" decoding="async"><figcaption>GitHub 上的 commits 和 git log 看到的一樣</figcaption></figure>
+<h2 id="4">4. 日常循環</h2>
+<pre class="highlight"><code class="language-bash">git add .
+git commit -m "&lt;改了什麼&gt;"
+git push</code></pre>
+<p><strong>完成一個小段落就 commit，結束工作前 push。</strong></p>
+<p>push 沒有錯誤，再到 GitHub 看最新的 commit，就確定上傳成功。（<code>git status</code> 的 <code>up to date</code> 不會即時去 GitHub 查。）</p>
+<h3 id="vs-code_1">用 VS Code 推送</h3>
+<p>第一次 push 用終端機做完後，在 Source Control 面板 commit 完，按鈕會變成 <strong>Sync Changes</strong>，數字是還沒上傳的版本數。按下去會先 pull 再 push。</p>
+<figure class="shot"><img src="assets/shots/03_sync_changes.webp" alt="Sync Changes 旁的 1↑ 表示有 1 個版本還沒上傳" loading="lazy" decoding="async"><figcaption>Sync Changes 旁的 1↑ 表示有 1 個版本還沒上傳</figcaption></figure>
+<div class="callout tip">
+<p class="callout-title">提示</p>
+<p>Sync Changes 跳出錯誤時，回終端機打 <code>git push</code>，錯誤訊息比較清楚。</p>
+</div>
+<h2 id="5-ai-claude-code-commit">5. AI 輔助（選修）：用 Claude Code 寫 commit</h2>
+<p>Claude Code 是在終端機裡工作的 AI 助手，會讀檔、幫你下 git 指令。<strong>沒有帳號可以直接跳到第 6 節。</strong></p>
+<div class="callout note">
+<p class="callout-title">說明</p>
+<p>需要 Claude 的 <strong>Pro 以上付費帳號</strong>（或 Max、Team、Enterprise、Console），免費方案不能用。系統需求：macOS 13.0 以上、Windows 10 1809 以上。Windows 上 Git for Windows 是選用的（沒裝會改用 PowerShell），第 1 章已裝好，它就會用 Git Bash。</p>
+</div>
+<h3 id="_7">安裝與登入</h3>
+<p>Mac 貼到<strong>終端機</strong>：</p>
+<pre class="highlight"><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p>Windows 貼到 <strong>PowerShell</strong>：</p>
+<pre class="highlight"><code class="language-powershell">irm https://claude.ai/install.ps1 | iex</code></pre>
+<ol>
+<li>
+<p>關掉 VS Code 重開，執行 <code>claude --version</code> 看到版本號就成功。</p>
+<figure class="shot"><img src="assets/shots/03_claude_version.webp" alt="claude --version 看到版本號（數字可能不同）" loading="lazy" decoding="async"><figcaption>claude --version 看到版本號（數字可能不同）</figcaption></figure>
+</li>
+<li>
+<p>在作品集資料夾輸入 <code>claude</code>，照瀏覽器指示登入。</p>
+</li>
+<li>問你是否信任資料夾時，預設停在 <code>No, exit</code>：先按 <kbd>↓</kbd> 選 <code>Yes, I trust this folder</code> 再按 Enter。</li>
+</ol>
+<h3 id="commit">請它 commit</h3>
+<p>改好存檔後輸入：</p>
+<pre class="highlight"><code class="language-text">看 git status，幫我寫 commit 訊息並 commit</code></pre>
+<p>它會先直接查看狀態和差異，要執行 <code>git add</code>、<code>git commit</code> 前才停下來問你：</p>
+<figure class="shot"><img src="assets/shots/03_claude_permission.webp" alt="框裡就是它要執行的指令，看懂了再選 1. Yes" loading="lazy" decoding="async"><figcaption>框裡就是它要執行的指令，看懂了再選 1. Yes</figcaption></figure>
+<ul>
+<li>看不懂或不想要，選 <code>No</code> 或按 <kbd>Esc</kbd>。</li>
+<li>其他 <code>Yes</code> 開頭的選項會讓它之後不再問，初學先不要選。</li>
+<li>commit 訊息最後會多一行 <code>Co-Authored-By: Claude ...</code>。</li>
+<li>輸入 <code>/exit</code> 離開。<strong>push 還是自己來。</strong></li>
+</ul>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p>不要把密碼、token、<code>.env</code> 這類機密貼給 AI，也不要讓它讀這類檔案。</p>
+</div>
+<h2 id="6_1">6. 練習</h2>
+<div class="callout practice">
+<p class="callout-title">練習 3-1</p>
+<p>改背景顏色，完成 add、commit、push，再到 GitHub 確認看得到新的 commit。</p>
+</div>
+<div class="callout check">
+<p class="callout-title">自我檢核</p>
+<ul>
+<li><input type="checkbox" class="cb"> 我能說明 push 和 pull 的差別</li>
+<li><input type="checkbox" class="cb"> GitHub 頁面上看得到我的檔案和 commit 紀錄</li>
+<li><input type="checkbox" class="cb"> 我能獨立完成一次 add、commit、push</li>
+</ul>
+</div>
+</section>
+<section class="chapter">
+<h1 id="4-github-pages">第 4 章　GitHub Pages 上線</h1>
+<p>本章目標：把作品發布成公開網址，用手機也打得開。</p>
+<h2 id="1-github-pages">1. GitHub Pages 是什麼</h2>
+<p>GitHub 提供的免費網站空間。倉庫裡有 <code>index.html</code>，開啟 Pages 就會得到：</p>
+<pre class="highlight"><code class="language-text">https://&lt;你的帳號&gt;.github.io/my-portfolio/</code></pre>
+<h2 id="2-github-pages">2. 開啟 GitHub Pages</h2>
+<ol>
+<li>倉庫上方 <strong>Settings</strong> → 左側 <strong>Pages</strong>。</li>
+<li>
+<p><strong>Source</strong> 選 <strong>Deploy from a branch</strong>；<strong>Branch</strong> 選 <code>main</code>、資料夾 <code>/ (root)</code>，按 <strong>Save</strong>。</p>
+<figure class="shot"><img src="assets/shots/04_pages_settings.webp" alt="Pages 設定：main、/ (root)、Save" loading="lazy" decoding="async"><figcaption>Pages 設定：main、/ (root)、Save</figcaption></figure>
+</li>
+<li>
+<p>到 <strong>Actions</strong> 分頁，等 <strong>pages build and deployment</strong> 出現綠色勾勾。時間長短不一定，以綠勾為準。</p>
+<figure class="shot"><img src="assets/shots/04_actions_done.webp" alt="綠色勾勾就是發布完成" loading="lazy" decoding="async"><figcaption>綠色勾勾就是發布完成</figcaption></figure>
+</li>
+<li>
+<p>回到 <strong>Settings → Pages</strong>，點 <strong>Visit site</strong>。</p>
+<figure class="shot"><img src="assets/shots/04_visit_site.webp" alt="上方顯示網址，點 Visit site 打開" loading="lazy" decoding="async"><figcaption>上方顯示網址，點 Visit site 打開</figcaption></figure>
+</li>
+</ol>
+<figure class="shot"><img src="assets/shots/04_live_site.webp" alt="你的網站上線了，手機也打得開" loading="lazy" decoding="async"><figcaption>你的網站上線了，手機也打得開</figcaption></figure>
+<div class="callout note">
+<p class="callout-title">說明</p>
+<p>看到的還是舊畫面就等一下，再用無痕視窗打開（瀏覽器有快取）。</p>
+</div>
+<h2 id="3_2">3. 之後怎麼更新網站</h2>
+<p>每次 <code>git push</code> 到 main，GitHub 會自動重新發布。照第 3 章的日常循環就好。</p>
+<h2 id="4_1">4. 作業一：我的個人數位名片</h2>
+<div class="callout practice">
+<p class="callout-title">作業一</p>
+<ul>
+<li>把 starter-portfolio 改成你的簡介：姓名、自我介紹、技能、聯絡方式。</li>
+<li>至少 <strong>3 次</strong>有意義的 commit，不要一次全部上傳。</li>
+<li>推送到 Public 倉庫 <code>my-portfolio</code>，開啟 GitHub Pages。</li>
+<li>繳交：① 倉庫網址 ② GitHub Pages 網址。</li>
+</ul>
+</div>
+<div class="callout check">
+<p class="callout-title">自我檢核</p>
+<ul>
+<li><input type="checkbox" class="cb"> 倉庫的 commits 至少 3 筆，訊息說得出改了什麼</li>
+<li><input type="checkbox" class="cb"> Pages 網址打得開，樣式沒有跑版</li>
+<li><input type="checkbox" class="cb"> 用手機也打得開我的網站</li>
+</ul>
+</div>
+</section>
+<section class="chapter">
+<h1 id="5_2">第 5 章　分支與後悔藥</h1>
+<p>本章目標：開分支、合併分支，改壞時安全復原。</p>
+<h2 id="1_4">1. 分支是什麼</h2>
+<p>分支像貼在版本上的便利貼。在分支上做的 commit 不影響 main，做好再合併回去。</p>
+<figure class="diagram" role="img" aria-label="在 feat/about 分支上開發，完成後合併回 main"><svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg">
+  <line class="d-line" x1="60" y1="150" x2="680" y2="150"/>
+  <path class="d-line accent" d="M200,150 C250,150 250,70 300,70 L460,70 C510,70 510,150 560,150"/>
+  <circle class="d-dot" cx="90" cy="150" r="10"/>
+  <circle class="d-dot" cx="200" cy="150" r="10"/>
+  <circle class="d-dot accent" cx="330" cy="70" r="10"/>
+  <circle class="d-dot accent" cx="430" cy="70" r="10"/>
+  <circle class="d-dot" cx="560" cy="150" r="12"/>
+  <circle class="d-dot" cx="660" cy="150" r="10"/>
+  <text class="d-t" x="20" y="155">main</text>
+  <text class="d-t" x="380" y="50" text-anchor="middle" style="fill:var(--accent)">feat/about</text>
+  <text class="d-code" x="200" y="186" text-anchor="middle">git switch -c feat/about</text>
+  <text class="d-s" x="380" y="104" text-anchor="middle">在分支上 commit，不影響 main</text>
+  <text class="d-code" x="560" y="186" text-anchor="middle">git merge feat/about</text>
+</svg>
+<figcaption>在 feat/about 分支上開發，完成後合併回 main</figcaption></figure>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p>開分支前先 <code>git status</code>，確認修改都 commit 了。沒 commit 的修改切換分支時會跟著走。</p>
+</div>
+<p>分支名稱慣例：<code>feat/功能名稱</code>（新功能）、<code>fix/問題名稱</code>（修錯）。</p>
+<h2 id="2_1">2. 分支指令</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git branch</code></td>
+<td>列出分支，<code>*</code> 是目前位置</td>
+</tr>
+<tr>
+<td><code>git switch -c &lt;分支名&gt;</code></td>
+<td>建立新分支並切過去</td>
+</tr>
+<tr>
+<td><code>git switch &lt;分支名&gt;</code></td>
+<td>切換分支</td>
+</tr>
+<tr>
+<td><code>git merge &lt;分支名&gt;</code></td>
+<td>把指定分支合併進<strong>目前所在</strong>的分支</td>
+</tr>
+<tr>
+<td><code>git branch -d &lt;分支名&gt;</code></td>
+<td>刪除已合併的分支</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3_3">3. 實作：新增「關於我」區塊</h2>
+<h3 id="1_5">步驟 1：開分支</h3>
+<pre class="highlight"><code class="language-bash">git switch -c feat/about
+git branch</code></pre>
+<figure class="shot"><img src="assets/shots/05_switch_branch.webp" alt="星號是目前的分支；左下角狀態列也會顯示" loading="lazy" decoding="async"><figcaption>星號是目前的分支；左下角狀態列也會顯示</figcaption></figure>
+<p>點左下角的分支名稱，可以直接切換或 <strong>Create new branch...</strong>。</p>
+<h3 id="2_2">步驟 2：在分支上開發</h3>
+<p>在 <code>index.html</code> 加一段「關於我」，存檔、<code>git add .</code>、<code>git commit -m "新增關於我區塊"</code>。打開 Git Graph：</p>
+<figure class="shot"><img src="assets/shots/05_gitgraph_branch.webp" alt="feat/about 往前多了一個點，main 還在原地" loading="lazy" decoding="async"><figcaption>feat/about 往前多了一個點，main 還在原地</figcaption></figure>
+<h3 id="3-main">步驟 3：切回 main 看看</h3>
+<p><code>git switch main</code>，在資料夾裡雙擊 <code>index.html</code> 用瀏覽器打開，重新整理：</p>
+<figure class="shot"><img src="assets/shots/05_browser_main.webp" alt="切回 main，「關於我」不見了——它好好地待在分支上" loading="lazy" decoding="async"><figcaption>切回 main，「關於我」不見了——它好好地待在分支上</figcaption></figure>
+<p>線上網站也不受影響，push 之後才會變。</p>
+<h3 id="4_2">步驟 4：合併</h3>
+<pre class="highlight"><code class="language-bash">git merge feat/about
+git branch -d feat/about
+git push</code></pre>
+<figure class="shot"><img src="assets/shots/05_fast_forward.webp" alt="main 直接往前移，Git Graph 是一條直線" loading="lazy" decoding="async"><figcaption>main 直接往前移，Git Graph 是一條直線</figcaption></figure>
+<div class="callout note">
+<p class="callout-title">說明</p>
+<p>這叫<strong>快轉合併（Fast-forward）</strong>，是正常的：main 這段時間沒有別的修改，Git 直接把 main 往前移。兩邊都有新修改才會看到分岔的線（第 7 章）。</p>
+</div>
+<h2 id="4_3">4. 後悔藥</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情況</th>
+<th>指令</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改壞了，還沒 <code>add</code></td>
+<td><code>git restore &lt;檔案&gt;</code></td>
+<td>回到暫存區的內容（沒暫存就是上次 commit）</td>
+</tr>
+<tr>
+<td>已經 <code>add</code>，想拿出來</td>
+<td><code>git restore --staged &lt;檔案&gt;</code></td>
+<td>修改還在，只移出暫存區</td>
+</tr>
+<tr>
+<td>已經 commit 且 push</td>
+<td><code>git revert &lt;commit 編號&gt;</code></td>
+<td>新增一個「抵銷」的版本</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="restore-add">restore：救回還沒 add 的檔案</h3>
+<figure class="shot"><img src="assets/shots/05_discard.webp" alt="Source Control 的彎箭頭 Discard Changes，效果和 git restore 一樣" loading="lazy" decoding="async"><figcaption>Source Control 的彎箭頭 Discard Changes，效果和 git restore 一樣</figcaption></figure>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p><code>git restore &lt;檔案&gt;</code> 和 <strong>Discard Changes</strong> 丟掉的修改<strong>救不回來</strong>。旁邊的 <strong>−</strong>（Unstage）才是安全的 <code>restore --staged</code>。</p>
+</div>
+<h3 id="revert-push">revert：撤銷已 push 的版本</h3>
+<ol>
+<li>先做一個要反悔的版本：改標題、commit、push。</li>
+<li><code>git log --oneline</code> 找到這筆的編號，複製下來。</li>
+<li>
+<p>執行（編號換成你的）：</p>
+<pre class="highlight"><code class="language-bash">git revert --no-edit 5c2d9e7
+git push</code></pre>
+</li>
+</ol>
+<figure class="shot"><img src="assets/shots/05_revert.webp" alt="revert 新增一個相反的版本，舊的還在" loading="lazy" decoding="async"><figcaption>revert 新增一個相反的版本，舊的還在</figcaption></figure>
+<p>不改寫歷史，所以已經 push 的版本用它反悔最安全。<code>--no-edit</code> 用預設訊息，不會跳進 Vim。</p>
+<h3 id="ai-claude-code">AI 輔助（選修）：請 Claude Code 幫你反悔</h3>
+<ol>
+<li>另外改一次標題，commit 並 push。用 <code>git log --oneline -3</code> 確認最上面是這筆，<strong>不是剛才的 Revert</strong>。</li>
+<li>
+<p>輸入 <code>claude</code>，說：</p>
+<pre class="highlight"><code class="language-text">我想取消上一個 commit，它已經 push 到 GitHub 了</code></pre>
+</li>
+<li>
+<p>核對它要跑的指令和編號再選 <code>1. Yes</code>。實跑時它提議的是 <code>git revert --no-edit HEAD</code>；你的結果可能不同，不符合就選 No。</p>
+<figure class="shot"><img src="assets/shots/05_claude_revert.webp" alt="它提議的 git revert，和剛才學的一樣" loading="lazy" decoding="async"><figcaption>它提議的 git revert，和剛才學的一樣</figcaption></figure>
+</li>
+<li>
+<p><code>/exit</code> 離開，自己 <code>git push</code>。</p>
+</li>
+</ol>
+<div class="callout warn">
+<p class="callout-title">看到這些指令先選 No</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>危險在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git reset --hard</code></td>
+<td>還沒存成版本的修改會不見；指定其他版本時分支也會退回去</td>
+</tr>
+<tr>
+<td><code>git push --force</code></td>
+<td>覆蓋 GitHub 上的歷史，可能影響隊友</td>
+</tr>
+<tr>
+<td><code>git clean -fd</code></td>
+<td>刪掉還沒被追蹤的檔案</td>
+</tr>
+</tbody>
+</table></div>
+<p>告訴它「已經 push 了，請用 revert」，不確定就問講師。</p>
+</div>
+<h2 id="5_3">5. 練習</h2>
+<div class="callout practice">
+<p class="callout-title">練習 5-1</p>
+<ol>
+<li>開 <code>feat/skills</code> 分支加上技能列表，commit 後合併回 main。</li>
+<li>故意把 <code>style.css</code> 改亂（不要 add），再用 <code>git restore style.css</code> 救回來。</li>
+</ol>
+</div>
+<div class="callout check">
+<p class="callout-title">自我檢核</p>
+<ul>
+<li><input type="checkbox" class="cb"> 合併後，Git Graph 上的 main 指到最新的版本</li>
+<li><input type="checkbox" class="cb"> 我知道改壞時，依情況要用 <code>restore</code> 還是 <code>revert</code></li>
+</ul>
+</div>
+</section>
+<section class="chapter">
+<h1 id="6-github-flow">第 6 章　GitHub Flow 團隊協作</h1>
+<p>本章目標：用「開分支、發 PR、Review、Merge」的流程和隊友合作。</p>
+<h2 id="1_6">1. 團隊的鐵律</h2>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p><strong>不要直接 push 到 main。</strong> 修改都在分支上做，再透過 Pull Request 合併。</p>
+</div>
+<p>main 是大家共用、隨時可上線的版本。<strong>Pull Request</strong>（PR）就是「請看看我的修改，沒問題就合併」的申請單。</p>
+<h2 id="2_3">2. 準備：邀請組員、下載倉庫</h2>
+<ol>
+<li>組長解壓 <code>starter-event-page</code>，照第 2 章 <code>git init</code>、add、commit；照第 3 章建立空倉庫 <code>event-page</code> 並推上去。</li>
+<li>
+<p>組長到 <strong>Settings → Collaborators</strong> 按 <strong>Add people</strong>，輸入組員的 GitHub 帳號。</p>
+<figure class="shot"><img src="assets/shots/06_collaborators.webp" alt="邀請送出後顯示 Pending Invite" loading="lazy" decoding="async"><figcaption>邀請送出後顯示 Pending Invite</figcaption></figure>
+</li>
+<li>
+<p>組員收到 email（或 GitHub 右上角通知），按 <strong>Accept invitation</strong>。</p>
+</li>
+<li>
+<p>組員按綠色 <strong>Code</strong> 複製 HTTPS 網址，<code>cd</code> 到要放專案的資料夾後：</p>
+<pre class="highlight"><code class="language-bash">git clone https://github.com/&lt;組長帳號&gt;/event-page.git
+cd event-page</code></pre>
+<figure class="shot"><img src="assets/shots/06_clone.webp" alt="Code → HTTPS → 複製網址" loading="lazy" decoding="async"><figcaption>Code → HTTPS → 複製網址</figcaption></figure>
+</li>
+</ol>
+<h2 id="3-github-flow">3. GitHub Flow 六步驟</h2>
+<figure class="diagram" role="img" aria-label="GitHub Flow 的六個步驟"><svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <g text-anchor="middle">
+    <rect class="d-box" x="20" y="20" width="200" height="72" rx="10"/>
+    <text class="d-t" x="120" y="52">① 認領 Issue</text><text class="d-s" x="120" y="76">說好誰做什麼</text>
+    <rect class="d-box" x="260" y="20" width="200" height="72" rx="10"/>
+    <text class="d-t" x="360" y="52">② 開分支、push</text><text class="d-s" x="360" y="76">feat/功能名稱</text>
+    <rect class="d-box accent" x="500" y="20" width="200" height="72" rx="10"/>
+    <text class="d-t" x="600" y="52">③ 發 Pull Request</text><text class="d-s" x="600" y="76">請隊友看你的修改</text>
+    <rect class="d-box" x="500" y="148" width="200" height="72" rx="10"/>
+    <text class="d-t" x="600" y="180">④ 隊友 Review</text><text class="d-s" x="600" y="204">留言、提出修改</text>
+    <rect class="d-box accent" x="260" y="148" width="200" height="72" rx="10"/>
+    <text class="d-t" x="360" y="180">⑤ Merge</text><text class="d-s" x="360" y="204">合併後刪除分支</text>
+    <rect class="d-box" x="20" y="148" width="200" height="72" rx="10"/>
+    <text class="d-t" x="120" y="180">⑥ 本機 git pull</text><text class="d-s" x="120" y="204">同步最新的 main</text>
+  </g>
+  <line class="d-line" x1="222" y1="56" x2="254" y2="56" marker-end="url(#a6)"/>
+  <line class="d-line" x1="462" y1="56" x2="494" y2="56" marker-end="url(#a6)"/>
+  <line class="d-line" x1="600" y1="94" x2="600" y2="142" marker-end="url(#a6)"/>
+  <line class="d-line" x1="498" y1="184" x2="466" y2="184" marker-end="url(#a6)"/>
+  <line class="d-line" x1="258" y1="184" x2="226" y2="184" marker-end="url(#a6)"/>
+</svg>
+<figcaption>GitHub Flow 的六個步驟</figcaption></figure>
+<h3 id="1-issue">① 開 Issue</h3>
+<p><strong>Issues</strong> → <strong>New issue</strong>，寫下要做的事，右側 <strong>Assignees</strong> 指定負責人。</p>
+<figure class="shot"><img src="assets/shots/06_issue.webp" alt="Issue 會有編號，例如 #3" loading="lazy" decoding="async"><figcaption>Issue 會有編號，例如 #3</figcaption></figure>
+<h3 id="2-push">② 開分支、開發、push</h3>
+<pre class="highlight"><code class="language-bash">git switch main
+git pull
+git switch -c feat/speakers
+# 開發、add、commit
+git push -u origin feat/speakers</code></pre>
+<h3 id="3-pull-request">③ 發 Pull Request</h3>
+<ol>
+<li>倉庫頁面點 <strong>Compare &amp; pull request</strong>。（沒看到的話，push 時終端機印出的網址可以直接打開。）</li>
+<li>確認 <code>base: main</code> ← <code>compare: feat/speakers</code>。</li>
+<li>說明欄寫 <code>Closes #3</code>，合併後 Issue 會自動關閉。按 <strong>Create pull request</strong>。</li>
+</ol>
+<figure class="shot"><img src="assets/shots/06_open_pr.webp" alt="說明欄寫 Closes #3" loading="lazy" decoding="async"><figcaption>說明欄寫 Closes #3</figcaption></figure>
+<h3 id="4-review">④ 隊友 Review</h3>
+<p>由<strong>另一位組員</strong>用自己的帳號打開 PR，點 <strong>Files changed</strong>，可以在某一行按 <strong>+</strong> 留言。</p>
+<figure class="shot"><img src="assets/shots/06_review_comment.webp" alt="在修改的那一行留言" loading="lazy" decoding="async"><figcaption>在修改的那一行留言</figcaption></figure>
+<p>看完按 <strong>Review changes</strong>，選一種再按 <strong>Submit review</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Comment</strong></td>
+<td>只留意見</td>
+</tr>
+<tr>
+<td><strong>Approve</strong></td>
+<td>沒問題，可以合併</td>
+</tr>
+<tr>
+<td><strong>Request changes</strong></td>
+<td>要修改；作者改好 push 到同一分支，PR 自動更新</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-merge">⑤ Merge</h3>
+<p><strong>Merge pull request</strong> → <strong>Confirm merge</strong> → <strong>Delete branch</strong>。</p>
+<figure class="shot"><img src="assets/shots/06_merge.webp" alt="Approve 之後按 Confirm merge" loading="lazy" decoding="async"><figcaption>Approve 之後按 Confirm merge</figcaption></figure>
+<h3 id="6_2">⑥ 本機同步</h3>
+<p>GitHub 的 main 更新了，你電腦裡的還是舊的：</p>
+<pre class="highlight"><code class="language-bash">git switch main
+git pull
+git branch -d feat/speakers</code></pre>
+<figure class="shot"><img src="assets/shots/06_pull.webp" alt="pull 把 GitHub 上合併的修改拉回本機" loading="lazy" decoding="async"><figcaption>pull 把 GitHub 上合併的修改拉回本機</figcaption></figure>
+<div class="callout tip">
+<p class="callout-title">提示</p>
+<p>每次開新分支前都先 <code>git switch main</code> + <code>git pull</code>，從最新的 main 開始，衝突比較少。</p>
+</div>
+<h2 id="4_4">4. 練習</h2>
+<div class="callout check">
+<p class="callout-title">自我檢核</p>
+<ul>
+<li><input type="checkbox" class="cb"> 我能說明為什麼不能直接 push 到 main</li>
+<li><input type="checkbox" class="cb"> 我能說明 Merge 之後，本機為什麼還要 <code>git pull</code></li>
+<li><input type="checkbox" class="cb"> 我能獨立發起一個 PR</li>
+</ul>
+</div>
+</section>
+<section class="chapter">
+<h1 id="7">第 7 章　解決合併衝突</h1>
+<p>本章目標：在 VS Code 裡解決合併衝突，完成小組協作作業。</p>
+<h2 id="1_7">1. 衝突怎麼發生</h2>
+<p>兩個人改到<strong>同一個檔案的同一段</strong>，Git 不知道要留哪個，就會停下來問你。衝突不是錯誤，是合作的日常。</p>
+<p>實際製造一次：</p>
+<ol>
+<li>小明和小華各自 <code>git switch main</code>、<code>git pull</code>，用 <code>git log --oneline</code> 確認最新編號一樣。</li>
+<li>各自開分支，都把 <code>style.css</code> 的主色改成不同顏色，add、commit、push、發 PR。</li>
+<li>先合併小明的 PR，小華的 PR 就不能合併了：</li>
+</ol>
+<figure class="shot"><img src="assets/shots/07_pr_conflict.webp" alt="小華的 PR：This branch has conflicts that must be resolved" loading="lazy" decoding="async"><figcaption>小華的 PR：This branch has conflicts that must be resolved</figcaption></figure>
+<h2 id="2_4">2. 解決步驟（以小華為例）</h2>
+<h3 id="1-main">步驟 1：把最新的 main 合併進來</h3>
+<pre class="highlight"><code class="language-bash">git switch feat/cards
+git pull origin main</code></pre>
+<p>出現 <code>CONFLICT</code>，打開 <code>style.css</code>：</p>
+<figure class="shot"><img src="assets/shots/07_conflict_markers.webp" alt="上半是自己的版本，下半是合併進來的版本" loading="lazy" decoding="async"><figcaption>上半是自己的版本，下半是合併進來的版本</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>標記</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> 到 <code>=======</code></td>
+<td>你目前分支（自己）的內容</td>
+</tr>
+<tr>
+<td><code>=======</code> 到 <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code></td>
+<td>合併進來（別人）的內容</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> 後面的英數字是版本編號，每個人看到的不一樣。</p>
+<h3 id="2_5">步驟 2：選擇要保留的內容</h3>
+<p>衝突上方有幾個選項：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accept Current Change</strong></td>
+<td>留自己的</td>
+</tr>
+<tr>
+<td><strong>Accept Incoming Change</strong></td>
+<td>留別人的</td>
+</tr>
+<tr>
+<td><strong>Accept Both Changes</strong></td>
+<td>兩個都留</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="shot"><img src="assets/shots/07_accept_incoming.webp" alt="和組員討論後選一個，例如 Accept Incoming Change" loading="lazy" decoding="async"><figcaption>和組員討論後選一個，例如 Accept Incoming Change</figcaption></figure>
+<p>也可以按 <strong>Resolve in Merge Editor</strong> 左右對照，選好按 <strong>Complete Merge</strong>。</p>
+<figure class="shot"><img src="assets/shots/07_resolved.webp" alt="解決後：三行標記都不見了" loading="lazy" decoding="async"><figcaption>解決後：三行標記都不見了</figcaption></figure>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p>殘留 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>、<code>=======</code>、<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> 就 commit，網頁會壞。用 <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> 搜一次 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>。搜尋會略過排除設定和 .gitignore 裡的檔案，沒結果時再打開衝突檔親眼確認。</p>
+</div>
+<h3 id="3_4">步驟 3：存成版本並推送</h3>
+<pre class="highlight"><code class="language-bash">git add style.css
+git commit -m "解決主色衝突"
+git push</code></pre>
+<figure class="shot"><img src="assets/shots/07_pr_resolved.webp" alt="回到 PR，衝突提示消失，請組員 Review 後合併" loading="lazy" decoding="async"><figcaption>回到 PR，衝突提示消失，請組員 Review 後合併</figcaption></figure>
+<p>GitHub 要幾秒鐘重新判斷，還顯示衝突就等一下再重新整理。</p>
+<h2 id="3-ai">3. AI 輔助（選修）</h2>
+<h3 id="claude-code">請 Claude Code 解衝突</h3>
+<p><strong>先自己手動解過一次</strong>，才看得懂 AI 做得對不對。這是另一次衝突時的做法。</p>
+<ol>
+<li><code>git status</code> 確認有 <code>both modified</code>，真的有衝突才請 AI。</li>
+<li>
+<p>輸入 <code>claude</code>，說：</p>
+<pre class="highlight"><code class="language-text">合併出現衝突，幫我解決：只處理衝突的地方，保留雙方其他修改，我想保留我的顏色。先不要 add 或 commit，讓我檢查</code></pre>
+</li>
+<li>
+<p>它改檔前會先問你，並列出要刪掉的衝突標記（<code>-</code> 開頭的行）。確認只動了衝突的地方再選 <code>1. Yes</code>。</p>
+<figure class="shot"><img src="assets/shots/07_claude_conflict.webp" alt="改檔案前，它先列出要改的內容讓你確認" loading="lazy" decoding="async"><figcaption>改檔案前，它先列出要改的內容讓你確認</figcaption></figure>
+</li>
+<li>
+<p><code>/exit</code> 離開，打開檔案確認內容和標記，沒問題再自己 add、commit、push。</p>
+</li>
+</ol>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p>AI 提議 <code>git checkout --ours &lt;檔案&gt;</code> 或 <code>--theirs</code> 時要小心：這是<strong>整份檔案</strong>換成某一邊，對方其他沒衝突的修改也會不見。沒把握就選 No。</p>
+</div>
+<h3 id="claudemd">用 CLAUDE.md 寫下團隊規則</h3>
+<p>在專案最上層新增 <code>CLAUDE.md</code>，Claude Code 每次啟動都會讀它：</p>
+<pre class="highlight"><code class="language-markdown"># 團隊規則
+- 不要直接 push 到 main，修改都要開分支、發 PR
+- 不要使用 git push --force
+- commit 訊息用中文</code></pre>
+<figure class="shot"><img src="assets/shots/07_claude_md.webp" alt="CLAUDE.md 也是一筆修改，一樣開分支、發 PR" loading="lazy" decoding="async"><figcaption>CLAUDE.md 也是一筆修改，一樣開分支、發 PR</figcaption></figure>
+<p>合併後組員要先 <code>git pull</code>，再重開 Claude Code 才會讀到。</p>
+<div class="callout note">
+<p class="callout-title">說明</p>
+<p><code>CLAUDE.md</code> 是給 AI 的參考，<strong>不是強制設定</strong>，按允許前還是要自己看清楚。作業二不要求使用 AI。</p>
+</div>
+<h2 id="4_5">4. 作業二：三人活動網頁協作</h2>
+<div class="callout practice">
+<p class="callout-title">作業二</p>
+<ul>
+<li>3 人一組，用 starter-event-page 完成「技術研討會活動報名頁」。</li>
+<li>組長建立共用倉庫，把組員加入 Collaborators。</li>
+<li>每人負責一個區塊（Header、Cards、Footer），而且都要改 <code>style.css</code> 開頭 <code>:root</code> 的主色（故意製造衝突）。</li>
+<li>不可以直接推 main。每人發一個 PR，並得到至少 1 位組員的 Review 留言。</li>
+<li>全組至少完成一次 CSS 衝突解決。</li>
+<li>繳交：共用倉庫網址。</li>
+</ul>
+</div>
+<div class="callout check">
+<p class="callout-title">自我檢核</p>
+<ul>
+<li><input type="checkbox" class="cb"> Pull requests 的 <strong>Closed</strong> 分頁至少有 3 筆已合併的 PR</li>
+<li><input type="checkbox" class="cb"> 每個 PR 都有組員的 Review 留言</li>
+<li><input type="checkbox" class="cb"> 檔案裡沒有殘留衝突標記</li>
+</ul>
+</div>
+</section>
+<section class="chapter">
+<h1 id="8-cicd-yaml">第 8 章　CI/CD 與 YAML</h1>
+<p>本章目標：看完能說出 CI 和 CD 的差別，並看懂一份 GitHub Actions 設定檔。</p>
+<h2 id="1-ci-cd">1. CI 和 CD</h2>
+<p>用餐廳來比喻：</p>
+<ul>
+<li><strong>CI（持續整合，Continuous Integration）</strong>：廚房出餐前先試吃。菜炒焦了就退回重做，不會端到客人面前。對應到程式：每次發 PR，自動檢查程式有沒有寫錯。檢查沒過會顯示紅叉，本課約定先修好再合併，不讓錯誤進到 main。</li>
+<li><strong>CD（持續部署，Continuous Deployment）</strong>：試吃通過後，輸送帶自動把菜送到客人桌上。對應到程式：PR 合併進 main 之後，自動把網站更新上線。</li>
+</ul>
+<figure class="diagram" role="img" aria-label="CI 在合併前檢查，CD 在合併後部署"><svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="a8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--d-bad)" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <g text-anchor="middle">
+    <rect class="d-box" x="10" y="50" width="116" height="64" rx="10"/><text class="d-t" x="68" y="88">發 PR</text>
+    <rect class="d-box accent" x="156" y="50" width="116" height="64" rx="10"/><text class="d-t" x="214" y="88">CI 檢查</text>
+    <rect class="d-box" x="302" y="50" width="116" height="64" rx="10"/><text class="d-t" x="360" y="88">Merge</text>
+    <rect class="d-box accent" x="448" y="50" width="116" height="64" rx="10"/><text class="d-t" x="506" y="88">CD 部署</text>
+    <rect class="d-box" x="594" y="50" width="116" height="64" rx="10"/><text class="d-t" x="652" y="88">網站更新</text>
+    <text class="d-ok-t" x="287" y="40">✓ 通過</text>
+    <text class="d-bad-t" x="141" y="160">✗ 有錯：擋下合併，修正後再 push</text>
+  </g>
+  <line class="d-line" x1="128" y1="82" x2="150" y2="82" marker-end="url(#a8)"/>
+  <line class="d-line ok" x1="274" y1="82" x2="296" y2="82" marker-end="url(#a8)"/>
+  <line class="d-line" x1="420" y1="82" x2="442" y2="82" marker-end="url(#a8)"/>
+  <line class="d-line" x1="566" y1="82" x2="588" y2="82" marker-end="url(#a8)"/>
+  <path class="d-line bad" d="M214,116 C214,140 68,140 68,120" marker-end="url(#a8b)"/>
+  <line class="d-line accent" x1="10" y1="196" x2="272" y2="196"/>
+  <text class="d-code" x="141" y="220" text-anchor="middle">ci.yml：發 PR 時自動檢查</text>
+  <line class="d-line accent" x1="302" y1="196" x2="710" y2="196"/>
+  <text class="d-code" x="506" y="220" text-anchor="middle">deploy.yml：合併進 main 後自動部署</text>
+</svg>
+<figcaption>CI 在合併前檢查，CD 在合併後部署</figcaption></figure>
+<p>做好 CI/CD 之後，你只要專心寫程式、發 PR，檢查和上線都交給機器。</p>
+<h2 id="2-github-actions">2. GitHub Actions</h2>
+<p><strong>GitHub Actions</strong> 是 GitHub 內建的自動化工具。你寫一份設定檔放進倉庫，GitHub 就會在指定的時機，開一台雲端電腦照著做。</p>
+<p>設定檔放在固定的位置：</p>
+<pre class="highlight"><code class="language-text">my-portfolio/
+└── .github/
+    └── workflows/
+        ├── ci.yml       ← 第 9 章
+        └── deploy.yml   ← 第 10 章</code></pre>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p>資料夾名稱 <code>.github</code> 前面有一個點，<code>workflows</code> 要加 s。拼錯了 GitHub 就找不到設定檔，什麼事都不會發生。</p>
+</div>
+<h2 id="3_5">3. 設定檔的四個積木</h2>
+<pre class="highlight"><code class="language-yaml">name: CI                  # 這個流程的名稱
+
+on:                       # ① 什麼時候執行
+  pull_request:
+    branches: [main]
+
+jobs:                     # ② 要做哪些任務
+  check:                  #    任務名稱，自己取
+    runs-on: ubuntu-latest   # ③ 在哪種雲端電腦上跑
+    steps:                   # ④ 一步一步要做什麼
+      - uses: actions/checkout@v6
+      - run: echo "Hello"</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>積木</th>
+<th>意思</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on</code></td>
+<td>觸發時機</td>
+<td><code>pull_request</code>：發 PR 時；<code>push</code>：推送時</td>
+</tr>
+<tr>
+<td><code>jobs</code></td>
+<td>任務清單</td>
+<td>一份設定檔可以有多個任務</td>
+</tr>
+<tr>
+<td><code>runs-on</code></td>
+<td>雲端電腦的系統</td>
+<td><code>ubuntu-latest</code> 最常用</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>執行步驟</td>
+<td><code>uses</code> 用別人寫好的套件；<code>run</code> 執行指令</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-yaml">4. YAML 的三條規則</h2>
+<p>YAML 是設定檔的格式，規則很少，但很嚴格：</p>
+<ol>
+<li><strong>縮排代表層級</strong>：本課統一一層縮排 2 個空白，同一層要對齊。<code>branches</code> 比 <code>pull_request</code> 多縮 2 格，表示它屬於 <code>pull_request</code>。</li>
+<li><strong>不要混入 Tab 字元</strong>：YAML 不接受 Tab 字元縮排。VS Code 按 Tab 鍵通常會插入空白，但從別處複製的內容可能夾帶 Tab。</li>
+<li><strong>冒號後面同一行接值時要空一格</strong>：<code>name: CI</code> 正確，<code>name:CI</code> 錯誤。像 <code>jobs:</code> 後面直接換行，內容寫在下一行並往內縮。清單項目用 <code>-</code> 開頭，減號後面也要空一格。</li>
+</ol>
+<div class="callout tip">
+<p class="callout-title">提示</p>
+<p>安裝了 YAML 擴充套件後，縮排錯誤會出現紅色波浪線。看到紅線先修好，再 push。</p>
+</div>
+<h2 id="5_4">5. 在哪裡看執行結果</h2>
+<p>倉庫上方的 <strong>Actions</strong> 分頁會列出每一次執行：</p>
+<ul>
+<li>黃色圓點：執行中。</li>
+<li>綠色勾勾：成功。</li>
+<li>紅色叉叉：失敗。點進去可以看到是哪一步出錯。</li>
+</ul>
+<h2 id="6_3">6. 練習</h2>
+<div class="callout check">
+<p class="callout-title">自我檢核</p>
+<ul>
+<li><input type="checkbox" class="cb"> 我能用自己的話說出 CI 和 CD 的差別</li>
+<li><input type="checkbox" class="cb"> 我能指出一份 YAML 的觸發時機和執行步驟</li>
+<li><input type="checkbox" class="cb"> 我知道 YAML 要用空白縮排，不能混入 Tab 字元</li>
+</ul>
+</div>
+</section>
+<section class="chapter">
+<h1 id="9-ci">第 9 章　實作 CI：自動檢查程式碼</h1>
+<p>本章目標：看完能讓每個 PR 自動檢查 HTML，有錯時看懂紅叉並修好。</p>
+<h2 id="1-ciyml">1. 建立 ci.yml</h2>
+<p>回到第一階段的 <code>my-portfolio</code> 專案。在 VS Code 的檔案列表中，建立 <code>.github/workflows/ci.yml</code>（可以直接在新增檔案時輸入完整路徑，VS Code 會自動建立資料夾），內容如下：</p>
+<pre class="highlight"><code class="language-yaml">name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  htmlhint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: npx --yes htmlhint index.html</code></pre>
+<p>逐行說明：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>內容</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on: pull_request: branches: [main]</code></td>
+<td>有人發 PR 要合併進 main 時執行</td>
+</tr>
+<tr>
+<td><code>actions/checkout@v6</code></td>
+<td>把倉庫的程式碼下載到雲端電腦</td>
+</tr>
+<tr>
+<td><code>npx --yes htmlhint index.html</code></td>
+<td>用 HTMLHint 工具檢查 <code>index.html</code> 的語法</td>
+</tr>
+</tbody>
+</table></div>
+<p>把它 commit 並 push 到 main：</p>
+<pre class="highlight"><code class="language-bash">git add .
+git commit -m "加入 CI 檢查"
+git push</code></pre>
+<div class="callout note">
+<p class="callout-title">說明</p>
+<p>這次直接推 main，是因為一個人的專案，而且還沒有 CI。從下一步開始，都改用分支加 PR。</p>
+</div>
+<h2 id="2_6">2. 故意失敗一次</h2>
+<p>親眼看到 CI 抓到錯誤，是這一章最重要的體驗。</p>
+<h3 id="1_8">步驟 1：故意寫錯</h3>
+<pre class="highlight"><code class="language-bash">git switch -c test/broken-html</code></pre>
+<p>為了讓每個人看到一樣的錯誤，不要刪自己網頁裡的內容。打開 <code>index.html</code>，在最下面的 <code>&lt;/body&gt;</code> 前一行貼上這個<strong>故意少了結尾</strong>的測試片段：</p>
+<pre class="highlight"><code class="language-html">&lt;div class="ci-test"&gt;CI 測試</code></pre>
+<p>存檔、add、commit。這是新分支第一次 push，要加上 <code>-u origin</code> 和分支名稱：</p>
+<pre class="highlight"><code class="language-bash">git add .
+git commit -m "測試：故意漏掉 div 結尾"
+git push -u origin test/broken-html</code></pre>
+<h3 id="2-pr">步驟 2：發 PR，看到紅叉</h3>
+<p>到 GitHub 發一個 PR。等一下，PR 頁面下方會出現檢查結果：<strong>Some checks were not successful</strong>，旁邊是紅色叉叉。</p>
+<p><strong>現在先截圖</strong>，作業三要交。紅叉代表檢查沒過，這時<strong>不要按 Merge</strong>。</p>
+<div class="callout note">
+<p class="callout-title">說明</p>
+<p>只有 CI 的話，紅叉時 Merge 按鈕其實還按得下去，本課靠團隊約定：紅叉不合併。</p>
+<p>進階選用：可以在倉庫的 <strong>Settings → Branches</strong> 為 main 設定分支保護規則，啟用合併前必須通過檢查（Require status checks to pass before merging），並<strong>選取</strong>本課的 <code>htmlhint</code> 檢查。管理員預設可能仍能繞過規則，要一併調整相關設定。本課主線不要求啟用。</p>
+</div>
+<h3 id="3_6">步驟 3：看錯誤訊息</h3>
+<p>點紅叉旁邊的 <strong>Details</strong>，展開紅色的步驟，最後幾行會寫出問題，例如：</p>
+<pre class="highlight"><code class="language-text">Tag must be paired, missing: [ &lt;/div&gt; ]</code></pre>
+<p>意思是有一個 <code>&lt;div&gt;</code> 沒有對應的 <code>&lt;/div&gt;</code>。實際的行號和訊息細節可能不同，找到「標籤沒有成對」的提示就對了。</p>
+<div class="callout tip">
+<p class="callout-title">提示</p>
+<p><strong>AI 輔助（選修）</strong>：看不懂錯誤訊息，可以把 Details 最後幾行複製下來，輸入 <code>claude</code> 貼給它，再加一句「請用白話解釋原因和修法，<strong>先不要改檔案</strong>」。這次實跑時，它指出錯誤訊息所列那一行的 <code>&lt;div&gt;</code> 沒有對應的 `</p>
+</div>
+<p><code>，也沒有修改檔案。看懂之後輸入</code>/exit`，照下面的步驟自己修。</p>
+</div>
+<h3 id="4_6">步驟 4：修正，變綠燈</h3>
+<p>把整行測試片段刪掉，存檔，再 add、commit、push 到同一個分支：</p>
+<pre class="highlight"><code class="language-bash">git add .
+git commit -m "移除測試片段"
+git push</code></pre>
+<p>PR 頁面會自動重新檢查，變成綠色勾勾 <strong>All checks have passed</strong>。這個 PR 現在沒有問題了，可以 Merge，然後回到電腦：</p>
+<pre class="highlight"><code class="language-bash">git switch main
+git pull</code></pre>
+<h2 id="3_7">3. 練習</h2>
+<div class="callout check">
+<p class="callout-title">自我檢核</p>
+<ul>
+<li><input type="checkbox" class="cb"> PR 頁面有自動執行 CI</li>
+<li><input type="checkbox" class="cb"> 我看過紅叉，也會點 Details 找出錯誤原因</li>
+<li><input type="checkbox" class="cb"> 修正後 CI 轉成綠燈</li>
+</ul>
+</div>
+</section>
+<section class="chapter">
+<h1 id="10-cd">第 10 章　實作 CD：合併後自動部署</h1>
+<p>本章目標：看完能做到「PR 合併後，網站自動更新」。</p>
+<h2 id="1_9">1. 切換部署來源</h2>
+<p>第 4 章用的是 <strong>Deploy from a branch</strong>：GitHub 直接發布 main 分支的檔案。現在改成由我們自己寫的 Actions 流程來部署。</p>
+<ol>
+<li>到倉庫的 <strong>Settings → Pages</strong>。</li>
+<li><strong>Build and deployment</strong> 底下的 <strong>Source</strong>，從 <strong>Deploy from a branch</strong> 改成 <strong>GitHub Actions</strong>。</li>
+</ol>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p>一定要先改這個設定。沒改的話，下一步的部署會失敗，錯誤訊息是 <code>Creating Pages deployment failed</code>。</p>
+</div>
+<h2 id="2-deployyml">2. 建立 deploy.yml</h2>
+<p>建立 <code>.github/workflows/deploy.yml</code>：</p>
+<pre class="highlight"><code class="language-yaml">name: Deploy to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>內容</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on: push: branches: [main]</code></td>
+<td>有新版本進到 main（包括 PR 合併）時執行</td>
+</tr>
+<tr>
+<td><code>workflow_dispatch</code></td>
+<td>也可以在 Actions 分頁手動按按鈕執行</td>
+</tr>
+<tr>
+<td><code>permissions</code></td>
+<td>給這個流程發布 Pages 需要的權限</td>
+</tr>
+<tr>
+<td><code>upload-pages-artifact</code></td>
+<td>把網站檔案打包；<code>path: .</code> 表示整個倉庫</td>
+</tr>
+<tr>
+<td><code>deploy-pages</code></td>
+<td>把打包好的檔案發布到 GitHub Pages</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout note">
+<p class="callout-title">說明</p>
+<p>版本號（<code>@v6</code>、<code>@v4</code>）依 GitHub 官方文件的範例，查證日期 2026-12-07。之後如果有新版，以官方文件為準。</p>
+</div>
+<p>用分支加 PR 的方式把它加進 main：</p>
+<pre class="highlight"><code class="language-bash">git switch main
+git pull
+git switch -c feat/deploy
+git add .
+git commit -m "加入自動部署"
+git push -u origin feat/deploy</code></pre>
+<p>發 PR，等 CI 綠燈後 Merge。合併的那一刻，就會觸發第一次自動部署。</p>
+<h2 id="3_8">3. 從頭到尾驗收</h2>
+<p>完整跑一次，確認整條流水線都通：</p>
+<ol>
+<li>
+<p>先回到最新的 main，再開一個新分支：</p>
+<pre class="highlight"><code class="language-bash">git switch main
+git pull
+git switch -c feat/update-title</code></pre>
+</li>
+<li>
+<p>改網頁標題，存檔，add、commit，再推上新分支：</p>
+<pre class="highlight"><code class="language-bash">git add .
+git commit -m "修改網頁標題"
+git push -u origin feat/update-title</code></pre>
+</li>
+<li>
+<p>發 PR，等 <strong>CI</strong> 變綠燈。</p>
+</li>
+<li>按 <strong>Merge pull request</strong>。</li>
+<li>到 <strong>Actions</strong> 分頁，看 <strong>Deploy to Pages</strong> 執行完成，變綠色勾勾。</li>
+<li>打開網站重新整理，標題已經更新。</li>
+</ol>
+<p>從按下 Merge 到網站更新，通常一兩分鐘，以 Actions 的綠勾為準，中間你不用手動上傳任何東西。還看到舊內容時，用無痕視窗打開確認。</p>
+<h2 id="4-cicd">4. 作業三：自動化 CI/CD 流水線</h2>
+<div class="callout practice">
+<p class="callout-title">作業三</p>
+<ul>
+<li>在作業一的 <code>my-portfolio</code> 加入 <code>ci.yml</code> 和 <code>deploy.yml</code>，Pages 部署來源改成 GitHub Actions。</li>
+<li>完整跑一次：故意寫錯發 PR，被 CI 抓到出現紅叉 → 修正轉綠燈 → Merge 後自動部署。</li>
+<li>繳交：① 倉庫網址 ② 一張 PR 出現紅色叉叉的截圖。</li>
+</ul>
+</div>
+<div class="callout check">
+<p class="callout-title">自我檢核</p>
+<ul>
+<li><input type="checkbox" class="cb"> Actions 分頁有 CI 和 Deploy to Pages 的綠燈紀錄</li>
+<li><input type="checkbox" class="cb"> 合併 PR 後不用手動操作，網站自動更新</li>
+<li><input type="checkbox" class="cb"> 我能用自己的話說明整條流水線從 PR 到上線的過程</li>
+</ul>
+</div>
+</section>
+<section class="chapter">
+<h1 id="a-git">附錄 A　Git 指令速查表</h1>
+<p><code>&lt;尖括號&gt;</code> 換成自己的內容。查證日期：2026-12-07（依 Git 官方文件 git-scm.com/docs）。</p>
+<h2 id="_8">終端機</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>顯示目前所在的資料夾</td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>列出資料夾內容</td>
+</tr>
+<tr>
+<td><code>cd &lt;資料夾&gt;</code></td>
+<td>移動到資料夾；<code>cd ..</code> 回上一層</td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>清空畫面</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_9">第一次設定（每台電腦一次）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git config --global user.name "&lt;名字&gt;"</code></td>
+<td>設定 commit 顯示的名字</td>
+</tr>
+<tr>
+<td><code>git config --global user.email "&lt;email&gt;"</code></td>
+<td>設定 commit 顯示的 email</td>
+</tr>
+<tr>
+<td><code>git config --global init.defaultBranch main</code></td>
+<td>新倉庫的預設分支命名為 main</td>
+</tr>
+<tr>
+<td><code>git config --global pull.rebase false</code></td>
+<td><code>git pull</code> 用合併的方式整合遠端更新</td>
+</tr>
+<tr>
+<td><code>git config --list</code></td>
+<td>查看目前設定</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_10">建立倉庫</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git init</code></td>
+<td>把目前資料夾變成 Git 倉庫</td>
+</tr>
+<tr>
+<td><code>git clone &lt;網址&gt;</code></td>
+<td>從遠端下載一份倉庫</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_11">日常操作</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git status</code></td>
+<td>看哪些檔案改了、哪些已加入暫存</td>
+</tr>
+<tr>
+<td><code>git add &lt;檔案&gt;</code></td>
+<td>把檔案加入暫存區</td>
+</tr>
+<tr>
+<td><code>git add .</code></td>
+<td>把目前資料夾所有變更加入暫存區</td>
+</tr>
+<tr>
+<td><code>git commit -m "&lt;訊息&gt;"</code></td>
+<td>把暫存區存成一個版本</td>
+</tr>
+<tr>
+<td><code>git diff</code></td>
+<td>看尚未加入暫存的修改內容</td>
+</tr>
+<tr>
+<td><code>git diff --staged</code></td>
+<td>看已加入暫存、還沒 commit 的內容</td>
+</tr>
+<tr>
+<td><code>git log --oneline --graph</code></td>
+<td>以精簡圖形看歷史紀錄</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_12">分支</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git branch</code></td>
+<td>列出本機分支</td>
+</tr>
+<tr>
+<td><code>git switch -c &lt;分支名&gt;</code></td>
+<td>建立並切換到新分支</td>
+</tr>
+<tr>
+<td><code>git switch &lt;分支名&gt;</code></td>
+<td>切換到既有分支</td>
+</tr>
+<tr>
+<td><code>git merge &lt;分支名&gt;</code></td>
+<td>把指定分支合併進目前分支</td>
+</tr>
+<tr>
+<td><code>git branch -d &lt;分支名&gt;</code></td>
+<td>刪除已合併的分支</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="github_1">遠端（GitHub）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git remote -v</code></td>
+<td>查看連結的遠端網址</td>
+</tr>
+<tr>
+<td><code>git remote add origin &lt;網址&gt;</code></td>
+<td>連結遠端倉庫，命名為 origin</td>
+</tr>
+<tr>
+<td><code>git branch -M main</code></td>
+<td>把目前分支改名為 main</td>
+</tr>
+<tr>
+<td><code>git push -u origin main</code></td>
+<td>第一次上傳 main 並設定追蹤</td>
+</tr>
+<tr>
+<td><code>git push</code></td>
+<td>上傳本機 commit</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>下載並合併遠端的新 commit</td>
+</tr>
+<tr>
+<td><code>git pull origin main</code></td>
+<td>把遠端 main 的最新版本合併進目前分支</td>
+</tr>
+<tr>
+<td><code>git fetch</code></td>
+<td>只下載遠端紀錄，不合併</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="vs-code_2">VS Code 原始檔控制面板</h2>
+<p>開啟：左側 <strong>Source Control</strong> 圖示，或 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>等於</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>點面板上的檔名</td>
+<td><code>git diff</code>（左右對照）</td>
+</tr>
+<tr>
+<td>檔名旁的 <strong>+</strong></td>
+<td><code>git add &lt;檔案&gt;</code></td>
+</tr>
+<tr>
+<td><strong>Changes</strong> 標題列的 <strong>+</strong></td>
+<td><code>git add .</code></td>
+</tr>
+<tr>
+<td>檔名旁的 <strong>−</strong></td>
+<td><code>git restore --staged &lt;檔案&gt;</code></td>
+</tr>
+<tr>
+<td>寫訊息 → <strong>Commit</strong></td>
+<td><code>git commit -m "&lt;訊息&gt;"</code></td>
+</tr>
+<tr>
+<td><strong>Sync Changes</strong></td>
+<td><code>git pull</code> 再 <code>git push</code></td>
+</tr>
+<tr>
+<td>點左下角分支名稱</td>
+<td><code>git switch</code> ／ <code>git switch -c</code></td>
+</tr>
+<tr>
+<td>檔名旁的 <strong>Discard Changes</strong></td>
+<td><code>git restore &lt;檔案&gt;</code>（<strong>無法復原</strong>）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_13">復原</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git restore &lt;檔案&gt;</code></td>
+<td>放棄工作區對該檔案的修改（<strong>無法復原</strong>）</td>
+</tr>
+<tr>
+<td><code>git restore --staged &lt;檔案&gt;</code></td>
+<td>把檔案移出暫存區，修改保留</td>
+</tr>
+<tr>
+<td><code>git commit --amend</code></td>
+<td>修改最後一次 commit（尚未 push 時使用）</td>
+</tr>
+<tr>
+<td><code>git revert &lt;commit&gt;</code></td>
+<td>新增一個 commit 抵銷指定 commit（已 push 時使用）</td>
+</tr>
+<tr>
+<td><code>git reset --soft HEAD~1</code></td>
+<td>取消最後一次 commit，修改保留在暫存區</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout warn">
+<p class="callout-title">注意</p>
+<p>已經 push 的 commit 不要用 <code>--amend</code> 或 <code>reset</code> 改寫，改用 <code>git revert</code>，否則其他人的倉庫會和你對不上。</p>
+</div>
+</section>
+<section class="chapter">
+<h1 id="b">附錄 B　常見錯誤排除</h1>
+<p>每則的格式：看到的訊息 → 原因 → 解法。查證日期：2026-12-07。</p>
+<div class="callout tip">
+<p class="callout-title">提示</p>
+<p>看不懂錯誤訊息時，也可以把訊息貼給 AI（例如 Claude Code）請它用白話解釋。AI 提議的修法，執行前要先看懂；遇到 <code>reset --hard</code>、<code>push --force</code>、<code>clean -fd</code> 這類會丟掉資料的指令，先停下來問講師。</p>
+</div>
+<h2 id="fatal-not-a-git-repository">fatal: not a git repository</h2>
+<pre class="highlight"><code class="language-text">fatal: not a git repository (or any of the parent directories): .git</code></pre>
+<ul>
+<li><strong>原因</strong>：目前所在的資料夾不是 Git 倉庫。</li>
+<li><strong>解法</strong>：用 <code>pwd</code> 確認位置，<code>cd</code> 到專案資料夾；如果是新專案，先執行 <code>git init</code>。</li>
+</ul>
+<h2 id="author-identity-unknown">Author identity unknown</h2>
+<pre class="highlight"><code class="language-text">Author identity unknown
+
+*** Please tell me who you are.</code></pre>
+<ul>
+<li><strong>原因</strong>：這台電腦還沒設定名字和 email。</li>
+<li>
+<p><strong>解法</strong>：</p>
+<pre class="highlight"><code class="language-bash">git config --global user.name "&lt;名字&gt;"
+git config --global user.email "&lt;email&gt;"</code></pre>
+</li>
+</ul>
+<h2 id="push-rejected">push 被拒絕（rejected）</h2>
+<pre class="highlight"><code class="language-text"> ! [rejected]        main -&gt; main (fetch first)
+error: failed to push some refs to '&lt;網址&gt;'</code></pre>
+<ul>
+<li><strong>原因</strong>：遠端有你本機沒有的 commit，例如你在 GitHub 網頁上改過檔案。</li>
+<li><strong>解法</strong>：先 <code>git pull</code> 把遠端的變更合併進來，再 <code>git push</code>。如果 pull 時出現衝突，看下一則。</li>
+</ul>
+<h2 id="merge-conflict">合併衝突（Merge conflict）</h2>
+<pre class="highlight"><code class="language-text">CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.</code></pre>
+<ul>
+<li><strong>原因</strong>：兩邊改到同一個檔案的同一段。</li>
+<li>
+<p><strong>解法</strong>：</p>
+<ol>
+<li>
+<p>打開檔案，找到衝突標記：</p>
+<pre class="highlight"><code class="language-text">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+你的版本
+=======
+對方的版本
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; 分支名或版本編號</code></pre>
+</li>
+<li>
+<p>留下正確內容，刪掉三行標記。</p>
+</li>
+<li><code>git add &lt;檔案&gt;</code>，再 <code>git commit</code>。</li>
+</ol>
+</li>
+</ul>
+<div class="callout tip">
+<p class="callout-title">提示</p>
+<p>VS Code 打開有衝突的檔案時，會出現「Accept Current Change」「Accept Incoming Change」等按鈕，可以直接點選。</p>
+</div>
+<h2 id="vim">跳進 Vim 出不來</h2>
+<p>終端機突然變成全黑的編輯畫面，打字沒有反應。</p>
+<ul>
+<li><strong>原因</strong>：<code>git commit</code> 忘了加 <code>-m "訊息"</code>，或合併時 Git 打開編輯器讓你確認合併訊息。</li>
+<li><strong>解法</strong>：先按 <code>Esc</code>，再看是哪一種情況：<ul>
+<li><strong>commit 忘了加 -m</strong>（畫面上沒有訊息內容）：輸入 <code>:q!</code> 按 <code>Enter</code> 放棄，回到終端機用 <code>git commit -m "訊息"</code> 重來。用 <code>:wq</code> 的話訊息是空的，Git 會取消這次 commit。</li>
+<li><strong>合併時跳出</strong>（畫面上已經有 <code>Merge branch ...</code> 的訊息）：輸入 <code>:wq</code> 按 <code>Enter</code>，用預設訊息完成合併。</li>
+</ul>
+</li>
+</ul>
+<h2 id="push-github">push 時要求輸入密碼，輸入 GitHub 密碼卻失敗</h2>
+<ul>
+<li><strong>原因</strong>：GitHub 從 2021 年 8 月起不再接受用帳號密碼透過 HTTPS 操作 Git。</li>
+<li><strong>解法</strong>：本講義使用 HTTPS 加瀏覽器登入，請在 VS Code 的終端機 push，依跳出的視窗用瀏覽器授權。沒有跳出視窗、終端機直接要密碼時，按 <kbd>Ctrl</kbd> + <kbd>C</kbd> 取消，改用 GitHub CLI 登入：<ol>
+<li>到 cli.github.com 下載並安裝 GitHub CLI。</li>
+<li>關掉終端機再開一個新的，執行 <code>gh auth login</code>。</li>
+<li>依序選 <strong>GitHub.com</strong> → <strong>HTTPS</strong> → 讓 Git 使用 GitHub 認證選 <strong>Yes</strong> → <strong>Login with a web browser</strong>。</li>
+<li>複製畫面上的一次性代碼，按 Enter，在瀏覽器貼上代碼並授權。</li>
+<li>回到終端機，重新 <code>git push</code>。</li>
+</ol>
+</li>
+</ul>
+<h2 id="permission-denied">Permission denied（沒有權限）</h2>
+<pre class="highlight"><code class="language-text">remote: Permission to &lt;帳號&gt;/&lt;倉庫&gt;.git denied to &lt;你的帳號&gt;.</code></pre>
+<ul>
+<li><strong>原因</strong>：小組協作時，組長還沒把你加進 Collaborators，或你還沒接受邀請。</li>
+<li><strong>解法</strong>：組長到倉庫的 <strong>Settings → Collaborators</strong> 確認你的狀態不是 Pending；你要登入 GitHub 接受邀請。</li>
+</ul>
+<h2 id="actions-exit-code-1">Actions 出現 exit code 1</h2>
+<pre class="highlight"><code class="language-text">Error: Process completed with exit code 1.</code></pre>
+<ul>
+<li><strong>原因</strong>：不是系統壞了，是 CI 檢查抓到 HTML 寫錯。</li>
+<li><strong>解法</strong>：在 PR 點紅叉旁的 <strong>Details</strong>，展開紅色步驟，看最後幾行的提示，例如 <code>Tag must be paired</code>，回去修正後再 push。</li>
+</ul>
+<h2 id="actions-account-is-locked-due-to-a-billing-issue">Actions 沒有執行：account is locked due to a billing issue</h2>
+<pre class="highlight"><code class="language-text">The job was not started because your account is locked due to a billing issue.</code></pre>
+<ul>
+<li><strong>原因</strong>：GitHub 帳號的付款或帳單有問題，Actions 被暫停。跟你的程式碼無關，任務根本沒開始跑，所以點 Details 也看不到日誌。</li>
+<li><strong>解法</strong>：到 GitHub 右上角頭像 → <strong>Settings → Billing and licensing</strong>，處理帳單或付款方式的提示。處理完後，到 Actions 分頁對失敗的那次按 <strong>Re-run jobs</strong>，或再 push 一次。自己處理不了就找講師，改用其他帳號完成作業。</li>
+</ul>
+<h2 id="deployyml-not-found">deploy.yml 部署失敗（Not Found）</h2>
+<pre class="highlight"><code class="language-text">Error: Creating Pages deployment failed
+HttpError: Not Found</code></pre>
+<ul>
+<li><strong>原因</strong>：GitHub Pages 的部署來源還是 Deploy from a branch，沒有改成 GitHub Actions。</li>
+<li><strong>解法</strong>：到 <strong>Settings → Pages</strong>，把 <strong>Source</strong> 改成 <strong>GitHub Actions</strong>，再到 Actions 頁籤按 <strong>Re-run all jobs</strong>。</li>
+</ul>
+</section>
+<section class="chapter">
+<h1 id="c">附錄 C　作業自我檢查表</h1>
+<p>交作業前，對照這張表自己檢查一次。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>作業</th>
+<th>去哪裡看</th>
+<th>合格</th>
+<th>常見退件原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作業一　個人網頁上線</td>
+<td>倉庫首頁的 Commits 數字、右側 Deployments</td>
+<td>至少 3 筆有意義的 commit；Pages 網址打得開、樣式正常</td>
+<td>只有 1 筆 commit；忘記開 Pages，網址 404</td>
+</tr>
+<tr>
+<td>作業二　團隊協作</td>
+<td>Pull requests → Closed</td>
+<td>至少 3 筆已合併 PR；PR 有組員 Review 留言</td>
+<td>全組直接推 main；檔案殘留 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code></td>
+</tr>
+<tr>
+<td>作業三　CI/CD</td>
+<td>Actions 頁籤、繳交的截圖</td>
+<td>CI 和 CD 都有綠燈紀錄；截圖看得到 CI 檢查失敗的紅叉</td>
+<td>YAML 縮排錯誤；Pages 來源沒改成 GitHub Actions</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</main>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

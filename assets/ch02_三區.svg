@@ -1,0 +1,20 @@
+<svg viewBox="0 0 720 180" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect class="d-box" x="20" y="40" width="160" height="110" rx="10"/>
+  <text class="d-t" x="100" y="80" text-anchor="middle">工作區</text>
+  <text class="d-s" x="100" y="104" text-anchor="middle">草稿紙</text>
+  <text class="d-s" x="100" y="128" text-anchor="middle">正在編輯的檔案</text>
+  <rect class="d-box" x="280" y="40" width="160" height="110" rx="10"/>
+  <text class="d-t" x="360" y="80" text-anchor="middle">暫存區</text>
+  <text class="d-s" x="360" y="104" text-anchor="middle">信封</text>
+  <text class="d-s" x="360" y="128" text-anchor="middle">準備存檔的修改</text>
+  <rect class="d-box accent" x="540" y="40" width="160" height="110" rx="10"/>
+  <text class="d-t" x="620" y="80" text-anchor="middle">版本庫</text>
+  <text class="d-s" x="620" y="104" text-anchor="middle">保險箱</text>
+  <text class="d-s" x="620" y="128" text-anchor="middle">存好的版本</text>
+  <line class="d-line" x1="184" y1="95" x2="274" y2="95" marker-end="url(#a2)"/>
+  <text class="d-code" x="229" y="84" text-anchor="middle">git add</text>
+  <line class="d-line" x1="444" y1="95" x2="534" y2="95" marker-end="url(#a2)"/>
+  <text class="d-code" x="489" y="84" text-anchor="middle">git commit</text>
+  <text class="d-s" x="360" y="24" text-anchor="middle">一個檔案的修改，要經過兩步才會變成一個版本</text>
+</svg>

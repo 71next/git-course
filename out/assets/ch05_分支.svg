@@ -1,0 +1,15 @@
+<svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg">
+  <line class="d-line" x1="60" y1="150" x2="680" y2="150"/>
+  <path class="d-line accent" d="M200,150 C250,150 250,70 300,70 L460,70 C510,70 510,150 560,150"/>
+  <circle class="d-dot" cx="90" cy="150" r="10"/>
+  <circle class="d-dot" cx="200" cy="150" r="10"/>
+  <circle class="d-dot accent" cx="330" cy="70" r="10"/>
+  <circle class="d-dot accent" cx="430" cy="70" r="10"/>
+  <circle class="d-dot" cx="560" cy="150" r="12"/>
+  <circle class="d-dot" cx="660" cy="150" r="10"/>
+  <text class="d-t" x="20" y="155">main</text>
+  <text class="d-t" x="380" y="50" text-anchor="middle" style="fill:var(--accent)">feat/about</text>
+  <text class="d-code" x="200" y="186" text-anchor="middle">git switch -c feat/about</text>
+  <text class="d-s" x="380" y="104" text-anchor="middle">在分支上 commit，不影響 main</text>
+  <text class="d-code" x="560" y="186" text-anchor="middle">git merge feat/about</text>
+</svg>

@@ -1,0 +1,9 @@
+{
+ "_note": "講義封面資訊。date 留空就用輸出當天日期。",
+ "series": "",
+ "title": "Git 版本控制與 CI/CD 自動化部署",
+ "subtitle": "學員講義：從第一次 commit 到自動部署",
+ "author": "布萊恩老師",
+ "version": "0.1",
+ "date": ""
+}

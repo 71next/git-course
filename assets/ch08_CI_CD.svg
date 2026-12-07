@@ -1,0 +1,24 @@
+<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="a8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path style="fill:var(--d-bad)" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <g text-anchor="middle">
+    <rect class="d-box" x="10" y="50" width="116" height="64" rx="10"/><text class="d-t" x="68" y="88">發 PR</text>
+    <rect class="d-box accent" x="156" y="50" width="116" height="64" rx="10"/><text class="d-t" x="214" y="88">CI 檢查</text>
+    <rect class="d-box" x="302" y="50" width="116" height="64" rx="10"/><text class="d-t" x="360" y="88">Merge</text>
+    <rect class="d-box accent" x="448" y="50" width="116" height="64" rx="10"/><text class="d-t" x="506" y="88">CD 部署</text>
+    <rect class="d-box" x="594" y="50" width="116" height="64" rx="10"/><text class="d-t" x="652" y="88">網站更新</text>
+    <text class="d-ok-t" x="287" y="40">✓ 通過</text>
+    <text class="d-bad-t" x="141" y="160">✗ 有錯：擋下合併，修正後再 push</text>
+  </g>
+  <line class="d-line" x1="128" y1="82" x2="150" y2="82" marker-end="url(#a8)"/>
+  <line class="d-line ok" x1="274" y1="82" x2="296" y2="82" marker-end="url(#a8)"/>
+  <line class="d-line" x1="420" y1="82" x2="442" y2="82" marker-end="url(#a8)"/>
+  <line class="d-line" x1="566" y1="82" x2="588" y2="82" marker-end="url(#a8)"/>
+  <path class="d-line bad" d="M214,116 C214,140 68,140 68,120" marker-end="url(#a8b)"/>
+  <line class="d-line accent" x1="10" y1="196" x2="272" y2="196"/>
+  <text class="d-code" x="141" y="220" text-anchor="middle">ci.yml：發 PR 時自動檢查</text>
+  <line class="d-line accent" x1="302" y1="196" x2="710" y2="196"/>
+  <text class="d-code" x="506" y="220" text-anchor="middle">deploy.yml：合併進 main 後自動部署</text>
+</svg>

@@ -97,3 +97,13 @@ cd 10_講義
 - **網頁**：把 `out/` 整個資料夾放上 GitHub Pages 或其他主機，入口是 `index.html`。
 - **PDF**：`out/講義.pdf` 可以直接發給學員或印出來。
 - 每次發布都在 `meta.json` 把 `version` 加一號。
+
+## 發布到 GitHub Pages
+
+線上版：https://71next.github.io/git-course/（`gh-pages` 分支，內容就是 `out/`）
+
+改完原稿重新 build、commit 到 main 之後，執行下面這行更新網站：
+
+```bash
+git push origin "$(git subtree split --prefix out main)":refs/heads/gh-pages --force
+```

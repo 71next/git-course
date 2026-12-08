@@ -11,7 +11,7 @@ main 是大家共用、隨時可上線的版本。**Pull Request**（PR）就是
 
 ## 2. 準備：邀請組員、下載倉庫
 
-1. 組長解壓 `starter-event-page`，照第 2 章 `git init`、add、commit；照第 3 章建立空倉庫 `event-page` 並推上去。
+1. 組長下載 **[starter-event-page.zip](https://71next.github.io/git-course/downloads/starter-event-page.zip)** 並解壓縮，照第 2 章 `git init`、add、commit；照第 3 章建立空倉庫 `event-page` 並推上去。
 2. 組長到 **Settings → Collaborators** 按 **Add people**，輸入組員的 GitHub 帳號。
 
     ![邀請送出後顯示 Pending Invite](assets/shots/06_collaborators.webp)

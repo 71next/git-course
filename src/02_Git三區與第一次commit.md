@@ -28,7 +28,7 @@
 
 ### 步驟 1：打開專案
 
-解壓縮 `starter-portfolio.zip`，在 VS Code 選 **File → Open Folder**，打開看得到 `index.html` 的那一層。
+下載作業範本 **[starter-portfolio.zip](https://71next.github.io/git-course/downloads/starter-portfolio.zip)** 並解壓縮，在 VS Code 選 **File → Open Folder**，打開看得到 `index.html` 的那一層。
 
 ![Open Folder 選 starter-portfolio 資料夾](assets/shots/02_open_folder.webp)
 

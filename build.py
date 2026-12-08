@@ -8,6 +8,7 @@ import json
 import re
 import shutil
 import sys
+import zipfile
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -16,6 +17,7 @@ import markdown
 
 HERE = Path(__file__).resolve().parent
 SRC, ASSETS, OUT = HERE / "src", HERE / "assets", HERE / "out"
+STARTERS = HERE / "starters"  # 每個子資料夾打包成 out/downloads/<名稱>.zip
 STATIC = ("style.css", "app.js")
 
 # > [!practice] 標題  →  區塊樣式；type 對應 style.css 的 .callout.<type>
@@ -62,6 +64,19 @@ def wrap_shots(html: str) -> str:
         return (f'<figure class="shot"><img src="{src}" alt="{alt}" loading="lazy" decoding="async">'
                 f'<figcaption>{alt}</figcaption></figure>')
     return re.sub(r'<p>\s*<img alt="([^"]*)" src="(assets/shots/[^"]+)"\s*/?>\s*</p>', repl, html)
+
+
+def build_starters() -> None:
+    """starters/<名稱>/ → out/downloads/<名稱>.zip；zip 內保留頂層資料夾，解壓後就是 <名稱>/。"""
+    if not STARTERS.exists():
+        return
+    dest = OUT / "downloads"
+    dest.mkdir(parents=True, exist_ok=True)
+    for folder in sorted(d for d in STARTERS.iterdir() if d.is_dir()):
+        with zipfile.ZipFile(dest / f"{folder.name}.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+            for f in sorted(folder.rglob("*")):
+                if f.is_file() and f.name != ".DS_Store":
+                    zf.write(f, f.relative_to(STARTERS))
 
 
 def build_html() -> Path:
@@ -129,6 +144,7 @@ def build_html() -> Path:
         shutil.copy2(HERE / f, OUT / f)
     if ASSETS.exists():
         shutil.copytree(ASSETS, OUT / "assets", dirs_exist_ok=True)
+    build_starters()
     out = OUT / "index.html"
     out.write_text(html, encoding="utf-8")
     return out
